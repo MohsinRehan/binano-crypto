@@ -1,0 +1,1756 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- required meta -->
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- #favicon -->
+    <link
+      rel="shortcut icon"
+      href="assets/images/Binano-favi.png"
+      type="image/x-icon"
+    />
+    <link
+      rel="icon"
+      href="assets/images/Binano-favi-32.png"
+      type="image/png"
+      sizes="32x32"
+    />
+    <!-- #title -->
+    <title>Binano</title>
+    <!-- #keywords -->
+    <meta
+      name="keywords"
+      content="crypto, crypto token, crypto trading, blockchain, html, bootstrap, scss"
+    />
+    <!-- #description -->
+    <meta name="description" content="Binano" />
+    <!-- bootstrap five css -->
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css" />
+    <!-- font awesome six css -->
+    <link rel="stylesheet" href="assets/fonts/css/all.min.css" />
+    <!-- tabler icons css -->
+    <link rel="stylesheet" href="assets/fonts/css/tabler-icons.min.css" />
+    <!-- aos css -->
+    <link rel="stylesheet" href="assets/css/aos.css" />
+    <!-- nice select css -->
+    <link rel="stylesheet" href="assets/css/nice-select.css" />
+    <!-- odometer css -->
+    <link rel="stylesheet" href="assets/css/odometer.css" />
+    <!-- swiper slider css -->
+    <link rel="stylesheet" href="assets/css/swiper-bundle.min.css" />
+    <!-- main css -->
+    <link rel="stylesheet" href="assets/css/main.css" />
+    <!-- responsive css -->
+    <link rel="stylesheet" href="assets/css/responsive.css" />
+    <!-- template settings css -->
+    <link rel="stylesheet" href="assets/css/template-settings.css" />
+    <!-- Bootstrap Icons CDN -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css"
+    />
+    <!-- rtl version css -->
+    <link rel="stylesheet" href="assets/css/rtl-version.css" />
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <!-- Owl Carousel CSS -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css"
+    />
+
+    <!-- Custom responsive styles for dashboard button -->
+    <style>
+      .dashboard-btn {
+        margin-top: 50px;
+      }
+
+      /* Mobile responsive adjustments */
+      @media (max-width: 768px) {
+        .dashboard-btn {
+          margin-top: 20px;
+        }
+
+        /* Hide user name on mobile */
+        .dashboard-btn .pr-6px {
+          display: none;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .dashboard-btn {
+          margin-top: 10px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!--[if lt IE 9]>
+      <p class="browserupgrade">
+        You are using an <strong>outdated</strong> browser. Please
+        <a href="https://browsehappy.com/">upgrade your browser</a> to improve
+        your experience and security.
+      </p>
+    <![endif]-->
+
+    <!-- ==== preloader start ==== -->
+    <div class="preloader">
+      <img
+        src="https://binano.co/assets/images/Binano-favi.png"
+        alt="Binano Logo"
+        class="flip-logo"
+        width="200"
+        height="200"
+      />
+      <p class="logo-text">BINANO</p>
+    </div>
+    <!-- ==== / preloader end ==== -->
+    <!-- ==== header start ==== -->
+    <header class="header header-tertiary">
+      <div class="container">
+        <div class="row align-items-center">
+          <div class="col-12">
+            <div class="main-header__menu-box">
+              <nav
+                class="navbar p-0"
+                style="height: 30px; margin-top: -38px; position: relative"
+              >
+                <!-- Toggle button - LEFT on mobile -->
+                <button
+                  class="open-offcanvas-nav d-flex d-xl-none position-absolute start-0"
+                  style="
+                    top: 50%;
+                    transform: translateY(-50%);
+                    padding-left: 10px;
+                    margin-top: 23px;
+                  "
+                  aria-label="toggle mobile menu"
+                  title="open offcanvas menu"
+                >
+                  <span class="icon-bar top-bar"></span>
+                  <span class="icon-bar middle-bar"></span>
+                  <span class="icon-bar bottom-bar"></span>
+                </button>
+                <!-- Logo - CENTER on mobile -->
+                <div
+                  class="navbar-logo mx-auto mx-xl-0"
+                  style="margin-top: -10px"
+                >
+                  <a href="#">
+                    <img src="assets/images/logo.png" alt="Image" />
+                  </a>
+                </div>
+                <!-- Right side (login/dashboard) -->
+                <div
+                  class="navbar__options position-absolute end-0 d-flex align-items-center"
+                  style="
+                    top: 50%;
+                    transform: translateY(-50%);
+                    padding-right: 15px;
+                  "
+                >
+                  <div
+                    class="btn-wrapper d-none d-xl-block"
+                    style="margin-top: 40px"
+                  >
+                    <a href="https://binano.co/login" class="btn--small"
+                      >Login</a
+                    >
+                  </div>
+                  <div class="d-block d-xl-none mt-3">
+                    <a href="https://binano.co/login" class="btn--small"
+                      >Login</a
+                    >
+                  </div>
+                </div>
+                <!-- Menu Items -->
+                <div class="navbar__menu-wrapper">
+                  <div class="navbar__menu d-none d-xl-block">
+                    <ul class="navbar__list" style="margin-right: 300px">
+                      <li class="navbar__item">
+                        <a href="https://binano.co">Home</a>
+                      </li>
+                      <li class="navbar__item">
+                        <a href="#HowItWorks">About Us</a>
+                      </li>
+                      <li class="navbar__item">
+                        <a href="#TokenAllocation">Services</a>
+                      </li>
+                      <li class="navbar__item">
+                        <a href="#Tokenomics">Contact Us</a>
+                      </li>
+                      <!-- <li class="navbar__item"><a href="#FAQs">FAQs</a></li> -->
+                    </ul>
+                  </div>
+                </div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+    <!-- ==== / header end ==== -->
+    <!-- ==== mobile menu start ==== -->
+    <div class="mobile-menu d-block d-xxl-none" data-lenis-prevent>
+      <nav class="mobile-menu__wrapper">
+        <div class="mobile-menu__header">
+          <div class="logo">
+            <a href="#" aria-label="home page" title="logo">
+              <img src="assets/images/logo.png" alt="Image" />
+            </a>
+          </div>
+          <button aria-label="close mobile menu" class="close-mobile-menu">
+            <i class="ph ph-x"></i>
+          </button>
+        </div>
+        <div class="mobile-menu__list"></div>
+        <div class="mobile-menu__cta d-block d-md-none">
+          <div class="btn-wrapper">
+            <a href="sign-in.html" class="btn--primary">Get Started</a>
+          </div>
+        </div>
+        <div class="mobile-menu__social social">
+          <!-- Facebook -->
+          <a
+            href=" https://www.facebook.com/share/18y3CouYiz/?mibextid=wwXIfr"
+            target="_blank"
+            aria-label="Follow us on Facebook"
+            title="Facebook"
+          >
+            <i class="fa-brands fa-facebook-f"></i>
+          </a>
+
+          <!-- YouTube -->
+          <a
+            href="https://youtube.com/@binano-global?si=BFTDz2AnfPVNeiOr"
+            target="_blank"
+            aria-label="Watch us on YouTube"
+            title="YouTube"
+          >
+            <i class="fa-brands fa-youtube"></i>
+          </a>
+
+          <!-- TikTok -->
+          <a
+            href="https://www.tiktok.com/@binano_global?is_from_webapp=1&sender_device=pc"
+            target="_blank"
+            aria-label="Follow us on TikTok"
+            title="TikTok"
+          >
+            <i class="fa-brands fa-tiktok"></i>
+          </a>
+
+          <!-- Instagram -->
+          <a
+            href="https://www.instagram.com/binano_global?igsh=enc0YmZ4dDN5cHVx"
+            target="_blank"
+            aria-label="Follow us on Instagram"
+            title="Instagram"
+          >
+            <i class="fa-brands fa-instagram"></i>
+          </a>
+
+          <!-- Twitter (X) -->
+          <a
+            href="https://x.com/BinanoGlobal"
+            target="_blank"
+            aria-label="Follow us on X (Twitter)"
+            title="Twitter"
+          >
+            <i class="fa-brands fa-x-twitter"></i>
+          </a>
+        </div>
+      </nav>
+    </div>
+
+    <!-- ==== / mobile menu end ==== -->
+    <section
+      class="hero-three py-5 position-relative"
+      style="margin-top: 120px"
+    >
+      <div class="container">
+        <div class="row align-items-center gy-5">
+          <!-- Text Content (Always First on Mobile) -->
+          <div class="col-12 col-lg-7 order-1 order-lg-1">
+            <div
+              class="hero-three__content text-center text-lg-start"
+              data-aos="fade-up"
+              data-aos-duration="800"
+            >
+              <h2 class="fw-bold title-animation">Welcome To Binano</h2>
+              <p class="text-xl mt-3">
+                A Next-Gen Crypto Trading & ROI Platform Inspired by Binance.<br
+                  class="d-none d-md-block"
+                />
+                Built for Everyday Earners.
+              </p>
+              <div
+                class="hero-three__cta mt-4 d-flex flex-column flex-sm-row justify-content-center justify-content-lg-start gap-3"
+              >
+                <a
+                  href="https://binano.co/login"
+                  class="btn btn--primary fw-bold px-4 py-2"
+                  >Get Started</a
+                >
+                <a
+                  href="https://binano.co/assets/pdf/binanopdf.pdf"
+                  class="btn btn--primary fw-bold px-4 py-2"
+                  >Read Documents</a
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Image (Shown Below Text on Mobile) -->
+          <div
+            class="col-12 col-lg-5 order-2 order-lg-2 justify-content-center"
+          >
+            <div
+              class="hero-three__thumb"
+              data-aos="zoom-in"
+              data-aos-duration="800"
+            >
+              <img
+                src="assets/images/banner/babycoin.png"
+                alt="Binano Coin"
+                class="babycoin-img img-fluid mx-auto d-block"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Background Image -->
+      <div
+        class="hero-three__bg position-absolute top-0 start-50 translate-middle-x z-n1"
+        style="width: 100%; max-width: 1500px"
+      >
+        <img
+          src="assets/images/world-map1.png"
+          alt="World Map"
+          class="img-fluid w-100"
+        />
+      </div>
+    </section>
+
+    <!-- ==== / hero section end ==== -->
+    <!-- ==== Leaderboard section start ==== -->
+    <section class="crypto-leaderboard py-5">
+      <div class="container">
+        <div
+          class="table-wrapper shadow-glass rounded-4 p-4 bg-dark text-white"
+        >
+          <h3 class="mb-4 text-xl font-semibold text-[#FDBB2D]">
+            Live Market (Updated Every 10 Seconds)
+          </h3>
+          <div class="table-responsive">
+            <table
+              class="table align-middle text-center text-white mb-0"
+              id="crypto-table"
+            >
+              <thead>
+                <tr>
+                  <th>Rank</th>
+                  <th>Coin</th>
+                  <th>Price</th>
+                  <th>1h Change</th>
+                  <th>Market Cap</th>
+                </tr>
+              </thead>
+              <tbody id="crypto-body">
+                <tr>
+                  <td colspan="5" class="text-center py-4">Loading...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      function formatMarketCap(val) {
+        if (val >= 1e12) return (val / 1e12).toFixed(1) + "T";
+        if (val >= 1e9) return (val / 1e9).toFixed(1) + "B";
+        if (val >= 1e6) return (val / 1e6).toFixed(1) + "M";
+        return val.toFixed(2);
+      }
+
+      async function fetchCryptoData() {
+        const ids = [
+          "bitcoin",
+          "ethereum",
+          "binancecoin",
+          "shiba-inu",
+          "baby-doge-coin",
+        ];
+        const res = await fetch(
+          `https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=${ids.join(
+            ","
+          )}&order=market_cap_desc&price_change_percentage=1h`
+        );
+        const data = await res.json();
+        const tbody = document.getElementById("crypto-body");
+        tbody.innerHTML = "";
+
+        let rank = 1;
+        data.forEach((coin) => {
+          const change = coin.price_change_percentage_1h_in_currency ?? 0;
+          const cls =
+            change > 0 ? "text-success" : change < 0 ? "text-danger" : "";
+
+          tbody.innerHTML += `
+        <tr>
+          <td><span class="badge rank-badge">${rank}</span></td>
+          <td><img src="${coin.image}" alt="${
+            coin.symbol
+          }" width="18" class="me-1"> ${
+            coin.name
+          } (${coin.symbol.toUpperCase()})</td>
+          <td>$${coin.current_price.toFixed(8)}</td>
+          <td class="${cls}">${change.toFixed(2)}%</td>
+          <td>$${formatMarketCap(coin.market_cap)}</td>
+        </tr>
+      `;
+          rank++;
+        });
+      }
+
+      fetchCryptoData();
+      setInterval(fetchCryptoData, 10000); // every 10 seconds
+    </script>
+    <!-- ==== / Leaderborad section end ==== -->
+    <!-- ==== counter section start ==== -->
+    <section class="counter pt-120">
+      <div class="container">
+        <div class="row gutter-40">
+          <div class="col-12 col-md-6 col-lg-4 col-xl-4">
+            <div class="counter__single">
+              <div class="thumb">
+                <i class="fa-solid fa-chart-bar"></i>
+              </div>
+              <div class="counter__content">
+                <h4>
+                  $<span class="odometer" data-odometer-final="40">0</span
+                  ><span class="prefix">B</span>
+                </h4>
+                <p>Digital Currency Exchanged</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-lg-4 col-xl-4">
+            <div class="counter__single">
+              <div class="thumb">
+                <i class="fa-solid fa-user"></i>
+              </div>
+              <div class="counter__content">
+                <h4>
+                  <span class="odometer" data-odometer-final="20">0</span
+                  ><span class="prefix">M</span>
+                </h4>
+                <p>Trusted Wallets Investor</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-lg-4 col-xl-4">
+            <div class="counter__single">
+              <div class="thumb">
+                <i class="fa-solid fa-earth-americas"></i>
+              </div>
+              <div class="counter__content">
+                <h4>
+                  <span class="odometer" data-odometer-final="145">0</span>
+                </h4>
+                <p>Countries Supported</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ==== / counter section end ==== -->
+    <!-- ==== work section start ==== -->
+    <section class="work pt-120" id="HowItWorks">
+      <div class="container">
+        <div class="row">
+          <div class="col-12">
+            <div
+              class="section__header text-center mb-80"
+              data-aos="fade-up"
+              data-aos-duration="800"
+            >
+              <span class="text-xl gradient-text sub-title fw-6 neutral-top"
+                >trade with Binano</span
+              >
+              <h2 class="fw-7 mt-20 title-animation">How it works</h2>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 1 - MOBILE -->
+        <div class="d-block d-lg-none">
+          <div class="text-center mb-3 work__thumb" data-aos="fade-up">
+            <img
+              src="assets/images/work/one.png"
+              class="img-fluid"
+              alt="Step 1"
+            />
+          </div>
+          <div class="text-center mb-5" data-aos="fade-up" data-aos-delay="100">
+            <span class="text-xl gradient-text sub-title fw-6 neutral-top"
+              >Step 1</span
+            >
+            <h4 class="fw-7 mt-20">Sign Up (It’s Free!)</h4>
+            <p class="text-xl mt-10">
+              Create your Binano account in under a minute. No documents or KYC
+              required to begin.
+            </p>
+          </div>
+        </div>
+
+        <!-- STEP 1 - DESKTOP -->
+        <div class="row align-items-center d-none d-lg-flex mb-5">
+          <div class="col-lg-6 work__thumb" data-aos="fade-right">
+            <img
+              src="assets/images/work/one.png"
+              class="img-fluid"
+              alt="Step 1"
+            />
+          </div>
+          <div class="col-lg-6" data-aos="fade-left" data-aos-delay="100">
+            <span class="text-xl gradient-text sub-title fw-6 neutral-top"
+              >Step 1</span
+            >
+            <h4 class="fw-7 mt-20">Sign Up (It’s Free!)</h4>
+            <p class="text-xl mt-10">
+              Create your Binano account in under a minute. No documents or KYC
+              required to begin.
+            </p>
+          </div>
+        </div>
+
+        <!-- STEP 2 - MOBILE -->
+        <div class="d-block d-lg-none">
+          <div class="text-center mb-3 work__thumb" data-aos="fade-up">
+            <img
+              src="assets/images/work/two.png"
+              class="img-fluid"
+              alt="Step 2"
+            />
+          </div>
+          <div class="text-center mb-5" data-aos="fade-up" data-aos-delay="100">
+            <span class="text-xl gradient-text sub-title fw-6 neutral-top"
+              >Step 2</span
+            >
+            <h4 class="fw-7 mt-20">Activate with Just $2</h4>
+            <p class="text-xl mt-10">
+              Pay $2 in USDT (BEP-20) to unlock your ID. This gives you access
+              to daily ROI, referral commissions, and cashback rewards.
+            </p>
+          </div>
+        </div>
+
+        <!-- STEP 2 - DESKTOP -->
+        <div class="row align-items-center d-none d-lg-flex mb-5">
+          <div class="col-lg-6 order-lg-2 work__thumb" data-aos="fade-left">
+            <img
+              src="assets/images/work/two.png"
+              class="img-fluid"
+              alt="Step 2"
+            />
+          </div>
+          <div
+            class="col-lg-6 order-lg-1"
+            data-aos="fade-right"
+            data-aos-delay="100"
+          >
+            <span class="text-xl gradient-text sub-title fw-6 neutral-top"
+              >Step 2</span
+            >
+            <h4 class="fw-7 mt-20">Activate with Just $2</h4>
+            <p class="text-xl mt-10">
+              Pay $2 in USDT (BEP-20) to unlock your ID. This gives you access
+              to daily ROI, referral commissions, and cashback rewards.
+            </p>
+          </div>
+        </div>
+
+        <!-- STEP 3 - MOBILE -->
+        <div class="d-block d-lg-none">
+          <div class="text-center mb-3 work__thumb" data-aos="fade-up">
+            <img
+              src="assets/images/work/three.png"
+              class="img-fluid"
+              alt="Step 3"
+            />
+          </div>
+          <div class="text-center mb-5" data-aos="fade-up" data-aos-delay="100">
+            <span class="text-xl gradient-text sub-title fw-6 neutral-top"
+              >Step 3</span
+            >
+            <h4 class="fw-7 mt-20">Start Earning & Sharing</h4>
+            <p class="text-xl mt-10">
+              Choose your ROI package. Refer others to grow your team and unlock
+              income levels. Withdraw earnings in USDT or Baby Doge Coin.
+            </p>
+          </div>
+        </div>
+
+        <!-- STEP 3 - DESKTOP -->
+        <div class="row align-items-center d-none d-lg-flex mb-5">
+          <div class="col-lg-6 work__thumb" data-aos="fade-right">
+            <img
+              src="assets/images/work/three.png"
+              class="img-fluid"
+              alt="Step 3"
+              style="height: 500px"
+            />
+          </div>
+          <div class="col-lg-6" data-aos="fade-left" data-aos-delay="100">
+            <span class="text-xl gradient-text sub-title fw-6 neutral-top"
+              >Step 3</span
+            >
+            <h4 class="fw-7 mt-20">Start Earning & Sharing</h4>
+            <p class="text-xl mt-10">
+              Choose your ROI package. Refer others to grow your team and unlock
+              income levels. Withdraw earnings in USDT or Baby Doge Coin.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Decorative Shapes -->
+      <div class="left-top-img">
+        <img src="assets/images/faq/left-shape.png" alt="Image" />
+      </div>
+      <div class="left-bottom-img">
+        <img src="assets/images/faq/left-circle.png" alt="Image" />
+      </div>
+      <div class="right-top-img">
+        <img src="assets/images/faq/right-shape.png" alt="Image" />
+      </div>
+      <div class="right-bottom-img">
+        <img src="assets/images/faq/right-circle.png" alt="Image" />
+      </div>
+    </section>
+
+    <!-- ==== / work section end ==== -->
+
+    <!-- ==== About Us Section Start ==== -->
+    <section
+      class="about pt-120 pb-120"
+      style="background-color: #000"
+      id="AboutUs"
+    >
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <!-- Left Content -->
+          <div class="col-12 col-lg-7 col-xl-7">
+            <div class="section__header mb-5" data-aos="fade-up">
+              <span class="text-xl gradient-text sub-title fw-6"
+                >About Binano</span
+              >
+              <h2 class="fw-7 mt-20 title-animation text-white">
+                Where AI Meets Blockchain Brilliance
+              </h2>
+            </div>
+
+            <div class="about-items" style="margin-top: 100px">
+              <!-- Item 1 -->
+              <div
+                class="d-flex gap-3 mb-4 align-items-start position-relative"
+                style="padding-left: 30px"
+                data-aos="fade-up"
+              >
+                <div
+                  style="
+                    position: absolute;
+                    top: 12px;
+                    left: 10px;
+                    bottom: 0;
+                    width: 2px;
+                    background-color: #fdbb2d;
+                  "
+                ></div>
+                <div
+                  class="circle-dot"
+                  style="
+                    position: absolute;
+                    top: 0;
+                    left: 6px;
+                    width: 12px;
+                    height: 12px;
+                    border-radius: 50%;
+                    background-color: #fdbb2d;
+                    box-shadow: 0 0 10px rgba(253, 187, 45, 0.6);
+                  "
+                ></div>
+                <div>
+                  <h5 class="text-white fw-bold mb-2">What is Binano?</h5>
+                  <p class="text-white text-lg mb-0">
+                    Binano is an AI-enhanced crypto trading and ROI platform
+                    designed to automate trading strategies and maximize your
+                    returns with real-time analytics and machine learning.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Item 2 -->
+              <div
+                class="d-flex gap-3 mb-4 align-items-start position-relative"
+                style="padding-left: 30px"
+                data-aos="fade-up"
+                data-aos-delay="50"
+              >
+                <div
+                  style="
+                    position: absolute;
+                    top: 12px;
+                    left: 10px;
+                    bottom: 0;
+                    width: 2px;
+                    background-color: #fdbb2d;
+                  "
+                ></div>
+                <div
+                  class="circle-dot"
+                  style="
+                    position: absolute;
+                    top: 0;
+                    left: 6px;
+                    width: 12px;
+                    height: 12px;
+                    border-radius: 50%;
+                    background-color: #fdbb2d;
+                    box-shadow: 0 0 10px rgba(253, 187, 45, 0.6);
+                  "
+                ></div>
+                <div>
+                  <h5 class="text-white fw-bold mb-2">
+                    Why Does Binano Exist?
+                  </h5>
+                  <p class="text-white text-lg mb-0">
+                    Built to break free from centralized systems, Binano
+                    empowers users with decentralized finance, instant trading
+                    execution, and financial freedom — no banks required.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Item 3 -->
+              <div
+                class="d-flex gap-3 mb-4 align-items-start position-relative"
+                style="padding-left: 30px"
+                data-aos="fade-up"
+                data-aos-delay="100"
+              >
+                <div
+                  style="
+                    position: absolute;
+                    top: 12px;
+                    left: 10px;
+                    bottom: 0;
+                    width: 2px;
+                    background-color: #fdbb2d;
+                  "
+                ></div>
+                <div
+                  class="circle-dot"
+                  style="
+                    position: absolute;
+                    top: 0;
+                    left: 6px;
+                    width: 12px;
+                    height: 12px;
+                    border-radius: 50%;
+                    background-color: #fdbb2d;
+                    box-shadow: 0 0 10px rgba(253, 187, 45, 0.6);
+                  "
+                ></div>
+                <div>
+                  <h5 class="text-white fw-bold mb-2">
+                    What Makes It Powerful?
+                  </h5>
+                  <ul class="text-white-50 text-lg ps-3 mb-0">
+                    <li>24/7 AI-Powered Auto Trading</li>
+                    <li>Market cycle learning and risk control</li>
+                    <li>Instant trade execution and ROI delivery</li>
+                    <li>Transparent ecosystem with daily profits</li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- Item 4 -->
+              <div
+                class="d-flex gap-3 align-items-start position-relative"
+                style="padding-left: 30px"
+                data-aos="fade-up"
+                data-aos-delay="150"
+              >
+                <div
+                  style="
+                    position: absolute;
+                    top: 12px;
+                    left: 10px;
+                    bottom: 0;
+                    width: 2px;
+                    background-color: #fdbb2d;
+                  "
+                ></div>
+                <div
+                  class="circle-dot"
+                  style="
+                    position: absolute;
+                    top: 0;
+                    left: 6px;
+                    width: 12px;
+                    height: 12px;
+                    border-radius: 50%;
+                    background-color: #fdbb2d;
+                    box-shadow: 0 0 10px rgba(253, 187, 45, 0.6);
+                  "
+                ></div>
+                <div>
+                  <h5 class="text-white fw-bold mb-2">Market Opportunity</h5>
+                  <p class="text-white text-lg mb-0">
+                    Binano operates at the intersection of Fintech, Blockchain,
+                    and AI — positioned for global growth with scalable ROI
+                    systems and real utility for the digital future.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Image -->
+
+          <div
+            class="col-12 col-lg-5 col-xl-5 about__thumb"
+            data-aos="fade-right"
+            style="margin-top: 100px"
+          >
+            <img
+              src="assets/images/about-binano.png"
+              class="img-fluid"
+              alt="Step 3"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==== About Us Section End ==== -->
+
+    <!-- ==== tokenomics section start ==== -->
+    <section class="tokenomics pt-120" id="Tokenomics">
+      <div class="container">
+        <div class="row">
+          <div class="col-12">
+            <div
+              class="section__header text-center mb-80"
+              data-aos="fade-up"
+              data-aos-duration="800"
+            >
+              <span class="text-xl gradient-text sub-title fw-6 neutral-top"
+                >trade with Binano</span
+              >
+              <h2 class="fw-7 mt-20 title-animation">Tokenomics</h2>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="tokenomics__inner">
+        <div class="container">
+          <div class="row">
+            <div class="col-12">
+              <div
+                class="tokenomics__wrapper"
+                data-aos="fade-up"
+                data-aos-duration="800"
+                data-aos-delay="100"
+              >
+                <div class="tokenomics__single text-center">
+                  <div class="content-wrapper">
+                    <div class="thumb">
+                      <img src="assets/images/token/icon.png" alt="Image" />
+                    </div>
+                    <div class="content mt-25">
+                      <h6 class="fw-7">project plan</h6>
+                      <ul class="content-inner mt-20">
+                        <li>Website Design</li>
+                        <li>Website Live</li>
+                        <li>Smart Contract</li>
+                        <li>Deployment</li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="date">
+                    <p class="text-lg gorditas text-dark fw-7">2022</p>
+                  </div>
+                </div>
+                <div
+                  class="tokenomics__single tokenomics__single-alt text-center"
+                >
+                  <div class="date">
+                    <p class="text-lg gorditas text-dark fw-7">2023</p>
+                  </div>
+                  <div class="content-wrapper">
+                    <div class="thumb">
+                      <img src="assets/images/token/icon.png" alt="Image" />
+                    </div>
+                    <div class="content mt-25">
+                      <h6 class="fw-7">Presale</h6>
+                      <ul class="content-inner mt-20">
+                        <li>Contract Testing</li>
+                        <li>Project Prototype</li>
+                        <li>Metaverse Demo</li>
+                        <li>(Alpha)</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+                <div class="tokenomics__single text-center">
+                  <div class="content-wrapper">
+                    <div class="thumb">
+                      <img src="assets/images/token/icon.png" alt="Image" />
+                    </div>
+                    <div class="content mt-25">
+                      <h6 class="fw-7">Pre-Listing</h6>
+                      <ul class="content-inner mt-20">
+                        <li>Partnerships</li>
+                        <li>Marketing to reach</li>
+                        <li>Metaverse</li>
+                        <li>Development</li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="date">
+                    <p class="text-lg gorditas text-dark fw-7">2024</p>
+                  </div>
+                </div>
+                <div
+                  class="tokenomics__single tokenomics__single-alt text-center"
+                >
+                  <div class="date">
+                    <p class="text-lg gorditas text-dark fw-7">2025</p>
+                  </div>
+                  <div class="content-wrapper">
+                    <div class="thumb">
+                      <img src="assets/images/token/icon.png" alt="Image" />
+                    </div>
+                    <div class="content mt-25">
+                      <h6 class="fw-7">Token Launch</h6>
+                      <ul class="content-inner mt-20">
+                        <li>NFT Marketplace</li>
+                        <li>NFT Launch</li>
+                        <li>Exchanges Listing</li>
+                        <li>DEX Listing</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+                <div
+                  class="tokenomics__single tokenomics__single-l text-center"
+                >
+                  <div class="content-wrapper">
+                    <div class="thumb">
+                      <img src="assets/images/token/icon.png" alt="Image" />
+                    </div>
+                    <div class="content mt-25">
+                      <h6 class="fw-7">Alpha Test</h6>
+                      <ul class="content-inner mt-20">
+                        <li>Website Design</li>
+                        <li>Website Live</li>
+                        <li>Smart Contract</li>
+                        <li>Deployment</li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="date">
+                    <p class="text-lg gorditas text-dark fw-7">2026</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="shape">
+          <img src="assets/images/token/shape.png" alt="Image" />
+        </div>
+      </div>
+    </section>
+    <!-- ==== / tokenomics section end ==== -->
+
+    <!-- ==== invest section start ==== -->
+    <section class="invest pt-120">
+      <div class="container">
+        <div class="row">
+          <div class="col-12 col-xl-5">
+            <div class="invest__thumnb-wrapper">
+              <div class="invest__thumb d-none d-xl-block">
+                <div
+                  class="invest__thumb-one"
+                  data-aos="zoom-in"
+                  data-aos-duration="800"
+                >
+                  <img src="assets/images/invest/coin-2.png" alt="Image" />
+                </div>
+                <div
+                  class="invest__thumb-two"
+                  data-aos="zoom-in"
+                  data-aos-duration="800"
+                  data-aos-delay="100"
+                >
+                  <img
+                    src="assets/images/invest/coin-1.png"
+                    alt="Image"
+                    style="width: 450px"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-xl-7">
+            <div
+              class="invest__content"
+              data-aos="fade-up"
+              data-aos-duration="800"
+              data-aos-delay="100"
+            >
+              <div class="section__header">
+                <span class="text-xl gradient-text sub-title fw-6 neutral-top"
+                  >trade with Binano</span
+                >
+                <h3 class="fw-6 mt-20 title-animation">
+                  Invest in our popular ICO and
+                  <span class="primary-text">become part</span> of the future of
+                  digital finance.
+                </h3>
+                <p class="oswald text-xl mt-25">
+                  In an ICO, a project or startup issues a new digital token,
+                  typically based on a blockchain platform such as Ethereum.
+                  These tokens serve a specific purpose within the project's
+                  ecosystem, such as accessing services
+                </p>
+              </div>
+              <div class="invest__list mt-55">
+                <ul>
+                  <li class="text-xxl">
+                    <a href="#">Decentralized Platform</a>
+                  </li>
+                  <li class="text-xxl"><a href="#">Rewards Meachanism</a></li>
+                  <li class="text-xxl"><a href="#">Crowd Wisdom</a></li>
+                  <li class="text-xxl"><a href="#">Investor Protection</a></li>
+                  <li class="text-xxl"><a href="#">Token Sale Phases</a></li>
+                  <li class="text-xxl"><a href="#">Exchange Listing</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-12">
+            <hr class="divider mt-120" />
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ==== / invest section end ==== -->
+
+    <!-- ==== API Features Section Start ==== -->
+    <section class="api-features pt-120 pb-120" style="background-color: #000">
+      <div class="container">
+        <div class="row justify-content-center text-center mb-5">
+          <div class="col-lg-8">
+            <span class="text-xl gradient-text sub-title fw-6 neutral-top"
+              >Why Choose Us</span
+            >
+            <h2 class="fw-7 mt-20 title-animation text-white">
+              <span class="text-white">Powerful API</span>
+              <span style="color: #fdbb2d">Features</span>
+            </h2>
+            <p class="text-white-50 mt-2">SEAMLESS INTEGRATION</p>
+          </div>
+        </div>
+
+        <div class="owl-carousel owl-theme">
+          <!-- CARD 1: SECURITY -->
+          <div
+            class="card equal-card-height text-center p-4 backdrop-blur-lg"
+            style="
+              background: rgba(255, 255, 255, 0.05);
+              border: 1px solid rgba(253, 187, 45, 0.3);
+              box-shadow: 0 0 30px rgba(253, 187, 45, 0.08);
+              border-radius: 16px;
+            "
+          >
+            <div
+              class="mx-auto mb-3 d-flex align-items-center justify-content-center"
+              style="
+                width: 64px;
+                height: 64px;
+                border-radius: 50%;
+                background: linear-gradient(135deg, #fdbb2d, #fff200);
+                box-shadow: 0 0 15px #fdbb2d;
+              "
+            >
+              <i class="fa-solid fa-lock text-dark fs-4"></i>
+            </div>
+            <h5 class="text-white fw-bold mb-3">SECURITY</h5>
+            <ul class="text-white text-start">
+              <li>Seamless merchant crypto payments with API integration</li>
+              <li>Full BIP70 protocol support for secure transactions</li>
+              <li>Enterprise-grade encryption standards</li>
+            </ul>
+          </div>
+
+          <!-- CARD 2: SECURE TRANSACTIONS -->
+          <div
+            class="card equal-card-height text-center p-4 backdrop-blur-lg"
+            style="
+              background: rgba(255, 255, 255, 0.05);
+              border: 1px solid rgba(253, 187, 45, 0.3);
+              box-shadow: 0 0 30px rgba(253, 187, 45, 0.08);
+              border-radius: 16px;
+            "
+          >
+            <div
+              class="mx-auto mb-3 d-flex align-items-center justify-content-center"
+              style="
+                width: 64px;
+                height: 64px;
+                border-radius: 50%;
+                background: linear-gradient(135deg, #fdbb2d, #fff200);
+                box-shadow: 0 0 15px #fdbb2d;
+              "
+            >
+              <i class="bi bi-cash text-dark fs-4"></i>
+            </div>
+            <h5 class="text-white fw-bold mb-3">SECURE TRANSACTIONS</h5>
+            <ul class="text-white text-start">
+              <li>Send & receive cryptocurrencies instantly</li>
+              <li>Real-time transaction tracking & smart notifications</li>
+            </ul>
+          </div>
+
+          <!-- CARD 3: MULTI CURRENCY WALLETS -->
+          <div
+            class="card equal-card-height text-center p-4 backdrop-blur-lg"
+            style="
+              background: rgba(255, 255, 255, 0.05);
+              border: 1px solid rgba(253, 187, 45, 0.3);
+              box-shadow: 0 0 30px rgba(253, 187, 45, 0.08);
+              border-radius: 16px;
+            "
+          >
+            <div
+              class="mx-auto mb-3 d-flex align-items-center justify-content-center"
+              style="
+                width: 64px;
+                height: 64px;
+                border-radius: 50%;
+                background: linear-gradient(135deg, #fdbb2d, #fff200);
+                box-shadow: 0 0 15px #fdbb2d;
+              "
+            >
+              <i class="fa-solid fa-wallet text-dark fs-4"></i>
+            </div>
+            <h5 class="text-white fw-bold mb-3">MULTI CURRENCY WALLETS</h5>
+            <ul class="text-white text-start">
+              <li>
+                Create wallets and addresses for multiple cryptocurrencies
+              </li>
+              <li>Retrieve balances and wallet events</li>
+              <li>
+                Supports all major assets including BTC, ETH, SHIB, and more
+              </li>
+            </ul>
+          </div>
+
+          <!-- CARD 4: API KEY PERMISSIONS -->
+          <div
+            class="card equal-card-height text-center p-4 backdrop-blur-lg"
+            style="
+              background: rgba(255, 255, 255, 0.05);
+              border: 1px solid rgba(253, 187, 45, 0.3);
+              box-shadow: 0 0 30px rgba(253, 187, 45, 0.08);
+              border-radius: 16px;
+            "
+          >
+            <div
+              class="mx-auto mb-3 d-flex align-items-center justify-content-center"
+              style="
+                width: 64px;
+                height: 64px;
+                border-radius: 50%;
+                background: linear-gradient(135deg, #fdbb2d, #fff200);
+                box-shadow: 0 0 15px #fdbb2d;
+              "
+            >
+              <i class="fas fa-key text-dark fs-4"></i>
+            </div>
+            <h5 class="text-white fw-bold mb-3">API KEY PERMISSIONS</h5>
+            <ul class="text-white text-start">
+              <li>IP whitelisting & key expiration</li>
+              <li>Fine-grained access controls (per-key permissions)</li>
+              <li>Role-based send/list permissions</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ==== / API Features Section End ==== -->
+
+    <!-- ==== download section start ==== -->
+    <section class="download pt-120 pb-120" style="background-color: #000">
+      <div class="container">
+        <div
+          class="row align-items-center gutter-30 flex-column-reverse flex-lg-row"
+        >
+          <!-- IMAGE COLUMN -->
+          <div class="col-12 col-lg-5 col-xl-6 mb-5 mb-lg-0">
+            <div
+              class="download__thumb text-center"
+              data-aos="fade-right"
+              data-aos-duration="800"
+            >
+              <img
+                src="assets/images/download/coin-head.png"
+                class="img-fluid"
+                style="width: 100%; height: auto"
+                alt="Image"
+              />
+            </div>
+          </div>
+
+          <!-- CONTENT COLUMN -->
+          <div class="col-12 col-lg-7 col-xl-6">
+            <div class="download__content">
+              <div
+                class="section__header"
+                data-aos="fade-up"
+                data-aos-duration="800"
+                data-aos-delay="100"
+              >
+                <h2
+                  class="fw-7 title-animation mt-20 title-animation text-white"
+                >
+                  Explore Binano Documents
+                </h2>
+                <p class="text-white-50 mt-20 text-xl">
+                  Dive into our documentation to understand how Binano's
+                  AI-powered system works, our legal structure, our use of Baby
+                  Doge Coin, and detailed compliance info. Learn everything
+                  about rewards, staking, referrals, and more.
+                </p>
+              </div>
+
+              <div class="download__item mt-60">
+                <!-- Download Buttons (unchanged) -->
+                <div
+                  class="download__item-single"
+                  data-aos="fade-up"
+                  data-aos-duration="800"
+                >
+                  <div class="thumb">
+                    <img src="assets/images/download/pdf.png" alt="Image" />
+                  </div>
+                  <div class="content mt-30">
+                    <h6>
+                      <a
+                        href="https://www.securities.io/wp-content/uploads/2022/05/BabyDoge.pdf"
+                        ><img
+                          src="assets/images/download/cloud-download.png"
+                          alt="Image"
+                        />
+                        White Paper</a
+                      >
+                    </h6>
+                  </div>
+                </div>
+
+                <div
+                  class="download__item-single"
+                  data-aos="fade-up"
+                  data-aos-duration="800"
+                  data-aos-delay="200"
+                >
+                  <div class="thumb">
+                    <img src="assets/images/download/pdf.png" alt="Image" />
+                  </div>
+                  <div class="content mt-30">
+                    <h6>
+                      <a
+                        href="https://binano.co/assets/pdf/privacypolicybinano.pdf"
+                        ><img
+                          src="assets/images/download/cloud-download.png"
+                          alt="Image"
+                        />
+                        Privacy Policy</a
+                      >
+                    </h6>
+                  </div>
+                </div>
+                <div
+                  class="download__item-single"
+                  data-aos="fade-up"
+                  data-aos-duration="800"
+                  data-aos-delay="300"
+                >
+                  <div class="thumb">
+                    <img src="assets/images/download/pdf.png" alt="Image" />
+                  </div>
+                  <div class="content mt-30">
+                    <h6>
+                      <a
+                        href="https://binano.co/assets/pdf/termsofsalebinano.pdf"
+                        ><img
+                          src="assets/images/download/cloud-download.png"
+                          alt="Image"
+                        />
+                        Terms of Sale</a
+                      >
+                    </h6>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- /col -->
+        </div>
+      </div>
+    </section>
+    <!-- ==== / download section end ==== -->
+
+    <!-- ==== payment section start ==== -->
+    <section class="payment-methods pt-120 pb-120">
+      <div class="payment-method__slider">
+        <div class="swiper payment-slider">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide">
+              <div class="payment-method__single">
+                <img src="assets/images/payment/meta_mask.png" alt="Image" />
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="payment-method__single">
+                <img src="assets/images/payment/Safepal.png" alt="Image" />
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="payment-method__single">
+                <img src="assets/images/payment/coing.png" alt="Image" />
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="payment-method__single">
+                <img src="assets/images/payment/exchanges.png" alt="Image" />
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="payment-method__single">
+                <img src="assets/images/payment/meta_mask.png" alt="Image" />
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="payment-method__single">
+                <img src="assets/images/payment/safepal.png" alt="Image" />
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="payment-method__single">
+                <img src="assets/images/payment/coing.png" alt="Image" />
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="payment-method__single">
+                <img src="assets/images/payment/exchanges.png" alt="Image" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="payment-method__slider-rtl mt-30">
+        <div class="swiper payment-slider-rtl">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide">
+              <div class="payment-method__single">
+                <img src="assets/images/payment/coing.png" alt="Image" />
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="payment-method__single">
+                <img src="assets/images/payment/exchanges.png" alt="Image" />
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="payment-method__single">
+                <img src="assets/images/payment/meta_mask.png" alt="Image" />
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="payment-method__single">
+                <img src="assets/images/payment/safepal.png" alt="Image" />
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="payment-method__single">
+                <img src="assets/images/payment/coing.png" alt="Image" />
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="payment-method__single">
+                <img src="assets/images/payment/exchanges.png" alt="Image" />
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="payment-method__single">
+                <img src="assets/images/payment/meta_mask.png" alt="Image" />
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <div class="payment-method__single">
+                <img src="assets/images/payment/safepal.png" alt="Image" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ==== footer start ==== -->
+    <footer class="footer-three pt-120">
+      <div class="container">
+        <div class="row">
+          <div class="col-12">
+            <div class="footer-three-intro text-center">
+              <h2 class="fw-7 text-capitalize neutral-top title-animation">
+                Start Trading With
+                <span>BINANO</span>
+              </h2>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-12">
+            <div class="footer-three__inner pt-120">
+              <div class="row gutter-60">
+                <div class="col-12 col-xl-4">
+                  <div
+                    class="footer__widget"
+                    data-aos="fade-up"
+                    data-aos-duration="800"
+                  >
+                    <div class="footer__widget-intro">
+                      <div class="logo lh-0">
+                        <a href="#" class="lh-0">
+                          <img src="assets/images/logo.png" alt="Image" />
+                        </a>
+                      </div>
+                      <p class="mt-20">
+                        We believe it has the power to do amazing things.
+                      </p>
+                    </div>
+                    <div class="footer__widget-content mt-50">
+                      <form
+                        action="index-three.html#"
+                        method="post"
+                        class="newsletter-three"
+                      >
+                        <div class="input-group">
+                          <div class="input-icon">
+                            <input
+                              type="email"
+                              required
+                              name="subscribe-email"
+                              id="subscribeEmail"
+                              placeholder="Email Address"
+                            />
+                            <i class="ti ti-mail"></i>
+                          </div>
+                          <button
+                            type="submit"
+                            title="subscribe our newsletter"
+                            aria-label="subscribe our newsletter"
+                          >
+                            Sign Up <i class="ti ti-chevron-right"></i>
+                          </button>
+                        </div>
+                        <div class="footer__newsletter-check">
+                          <div class="form-group">
+                            <input type="checkbox" id="acceptPolicy" />
+                            <label for="acceptPolicy"
+                              >I agree all your <a href="#">Terms</a> &
+                              <a href="#">Policies</a></label
+                            >
+                          </div>
+                        </div>
+                      </form>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-12 col-xl-3">
+                  <div
+                    class="footer__widget footer__widget-alter"
+                    data-aos="fade-up"
+                    data-aos-duration="800"
+                    data-aos-delay="200"
+                  >
+                    <div class="footer__widget-intro">
+                      <h6 class="fw-7 title-animation dynapuff">Legal</h6>
+                    </div>
+                    <div class="footer__widget-content mt-30">
+                      <ul class="footer__widget-list">
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms & Condtions</a></li>
+                        <li><a href="#">Disclaimer</a></li>
+                        <li><a href="#">Sitemap</a></li>
+                        <li><a href="#">Terms Of Use</a></li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-12 col-xl-3">
+                  <div
+                    class="footer__widget footer__widget-alter"
+                    data-aos="fade-up"
+                    data-aos-duration="800"
+                    data-aos-delay="400"
+                  >
+                    <div class="footer__widget-intro">
+                      <h6 class="fw-7 title-animation dynapuff">Other Links</h6>
+                    </div>
+                    <div class="footer__widget-content mt-30">
+                      <ul class="footer__widget-list">
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">News</a></li>
+                        <li><a href="#">Team</a></li>
+                        <li><a href="#">FAQ</a></li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-12 col-xl-2">
+                  <div
+                    class="footer__widget"
+                    data-aos="fade-up"
+                    data-aos-duration="800"
+                    data-aos-delay="600"
+                  >
+                    <div class="footer__widget-intro">
+                      <h6 class="fw-7 title-animation dynapuff">Quick Links</h6>
+                    </div>
+                    <div class="footer__widget-content mt-30">
+                      <ul class="footer__widget-list">
+                        <li><a href="#">White Paper</a></li>
+                        <li><a href="#">One Pager</a></li>
+                        <li><a href="#">Presentation</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Token Sale</a></li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-12">
+            <hr class="divider mt-120" />
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-12">
+            <div class="footer-three__bottom">
+              <div class="row align-items-center gutter-24">
+                <div class="col-12 col-xl-7">
+                  <div class="text-center text-xl-start">
+                    <p class="text-light oswald text-m fw-5">
+                      Copyright &copy; <span id="copyrightYear"></span>. All
+                      Rights Reserved By <a href="index.html">Binano</a>.
+                    </p>
+                  </div>
+                </div>
+                <div class="col-12 col-xl-5">
+                  <div
+                    class="social justify-content-center justify-content-xl-end"
+                  >
+                    <!-- Facebook -->
+                    <a
+                      href=" https://www.facebook.com/share/18y3CouYiz/?mibextid=wwXIfr"
+                      target="_blank"
+                      aria-label="Follow us on Facebook"
+                      title="Facebook"
+                    >
+                      <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+
+                    <!-- YouTube -->
+                    <a
+                      href="https://youtube.com/@binano-global?si=BFTDz2AnfPVNeiOr"
+                      target="_blank"
+                      aria-label="Watch us on YouTube"
+                      title="YouTube"
+                    >
+                      <i class="fa-brands fa-youtube"></i>
+                    </a>
+
+                    <!-- TikTok -->
+                    <a
+                      href="https://www.tiktok.com/@binano_global?is_from_webapp=1&sender_device=pc"
+                      target="_blank"
+                      aria-label="Follow us on TikTok"
+                      title="TikTok"
+                    >
+                      <i class="fa-brands fa-tiktok"></i>
+                    </a>
+
+                    <!-- Instagram -->
+                    <a
+                      href="https://www.instagram.com/binano_global?igsh=enc0YmZ4dDN5cHVx"
+                      target="_blank"
+                      aria-label="Follow us on Instagram"
+                      title="Instagram"
+                    >
+                      <i class="fa-brands fa-instagram"></i>
+                    </a>
+
+                    <!-- Twitter (X) -->
+                    <a
+                      href="https://x.com/BinanoGlobal"
+                      target="_blank"
+                      aria-label="Follow us on X (Twitter)"
+                      title="Twitter"
+                    >
+                      <i class="fa-brands fa-x-twitter"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="right-top-img">
+        <img src="assets/images/elements/seven.png" alt="Image" />
+      </div>
+    </footer>
+    <!-- ==== / footer end ==== -->
+    <!-- ==== template option start ==== -->
+
+    <!-- ==== / template option end ==== -->
+    <!-- ==== custom cursor start ==== -->
+    <div class="mouseCursor cursor-outer"></div>
+    <div class="mouseCursor cursor-inner"></div>
+    <!-- ==== / custom cursor end ==== -->
+    <!-- ==== scroll to top start ==== -->
+    <button
+      class="progress-wrap"
+      aria-label="scroll indicator"
+      title="back to top"
+    >
+      <span></span>
+      <svg
+        class="progress-circle svg-content"
+        width="100%"
+        height="100%"
+        viewBox="-1 -1 102 102"
+      >
+        <path d="M50,1 a49,49 0 0,1 0,98 a49,49 0 0,1 0,-98" />
+      </svg>
+    </button>
+    <!-- ==== / scroll to top end ==== -->
+
+    <!-- ==== js dependencies start ==== -->
+    <!-- jquery -->
+    <script src="assets/js/jquery-3.7.1.min.js"></script>
+    <!-- bootstrap five js -->
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <!-- nice select js -->
+    <script src="assets/js/jquery.nice-select.min.js"></script>
+    <!-- swiper slider js -->
+    <script src="assets/js/swiper-bundle.min.js"></script>
+    <!-- viewport js -->
+    <script src="assets/js/viewport.jquery.js"></script>
+    <!-- odometer js -->
+    <script src="assets/js/odometer.min.js"></script>
+    <!-- vanilla tilt js -->
+    <script src="assets/js/vanilla-tilt.min.js"></script>
+    <!-- aos js -->
+    <script src="assets/js/aos.js"></script>
+    <!-- phospor icons js -->
+    <script src="assets/js/phosphor-icon.js"></script>
+    <!-- apex chart js -->
+    <script src="assets/js/apexcharts.min.js"></script>
+    <!-- splittext js -->
+    <script src="assets/js/SplitText.min.js"></script>
+    <!-- scrollto js -->
+    <script src="assets/js/ScrollToPlugin.min.js"></script>
+    <!-- scrolltrigger js -->
+    <script src="assets/js/ScrollTrigger.min.js"></script>
+    <!-- gsap js -->
+    <script src="assets/js/gsap.min.js"></script>
+    <!-- ==== / js dependencies end ==== -->
+    <!-- main js -->
+    <script src="assets/js/custom.js"></script>
+    <!-- jQuery (Required for Owl Carousel) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <!-- Owl Carousel JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+
+    <!-- Owl Init -->
+    <script>
+      $(document).ready(function () {
+        $(".owl-carousel").owlCarousel({
+          loop: true,
+          margin: 24,
+          nav: false,
+          dots: true,
+          autoplay: true,
+          autoplayTimeout: 5000,
+          responsive: {
+            0: {
+              items: 1,
+            },
+            768: {
+              items: 2,
+            },
+            1024: {
+              items: 3,
+            },
+            1280: {
+              items: 4,
+            },
+          },
+        });
+      });
+    </script>
+
+    <!--Start of Tawk.to Script-->
+    <script type="text/javascript">
+      var Tawk_API = Tawk_API || {},
+        Tawk_LoadStart = new Date();
+      (function () {
+        var s1 = document.createElement("script"),
+          s0 = document.getElementsByTagName("script")[0];
+        s1.async = true;
+        s1.src = "https://embed.tawk.to/68a84e33fcd547192ddec3ce/1j38n2v1f";
+        s1.charset = "UTF-8";
+        s1.setAttribute("crossorigin", "*");
+        s0.parentNode.insertBefore(s1, s0);
+      })();
+    </script>
+    <!--End of Tawk.to Script-->
+  </body>
+</html>

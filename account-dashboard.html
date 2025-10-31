@@ -1,0 +1,2293 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- CSRF Token -->
+    <meta name="csrf-token" content="eqWqG7UshDLAg6Pfv7r9rKXtMkR62So5GnjxevWD">
+
+    <title>Binano</title>
+
+    <meta charset="utf-8">
+    <title>Binano - Dashboard</title>
+    <!-- #favicon -->
+    <link rel="shortcut icon" href="assets/images/Binano-favi.png" type="image/x-icon">
+    <link rel="icon" href="https://binano.co/assets/images/Binano-favi.png" type="image/x-icon">
+    <link rel="stylesheet" href="https://binano.co/assets/admin/assets/css/slick.css" />
+    <link rel="stylesheet" href="https://binano.co/assets/admin/assets/css/aos.css" />
+    <link rel="stylesheet" href="https://binano.co/assets/admin/assets/css/output.css" />
+    <link rel="stylesheet" href="https://binano.co/assets/admin/assets/css/style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.theme.default.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.19/css/intlTelInput.min.css" />
+
+    </head>
+<style>
+    /* Beautiful Modal Styling */
+    .modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.7);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 1000;
+        opacity: 0;
+        animation: fadeIn 0.3s ease-out forwards;
+    }
+
+    .modal-container {
+        background: white;
+        modal border-radius: 12px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        width: 90%;
+        max-width: 500px;
+        transform: translateY(20px);
+        animation: slideUp 0.3s ease-out forwards;
+        overflow: hidden;
+    }
+
+    .modal-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 20px;
+        font-size: 1.5rem;
+        font-weight: 600;
+    }
+
+    .modal-body {
+        padding: 25px;
+        line-height: 1.6;
+        color: #555;
+    }
+
+    .modal-footer {
+        padding: 15px 25px;
+        background: #f9f9f9;
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+    }
+
+    .modal-btn {
+        padding: 10px 20px;
+        border-radius: 6px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+
+    .modal-btn-primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+    }
+
+    .modal-btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    .modal-btn-secondary {
+        background: white;
+        border: 1px solid #ddd;
+        color: #666;
+    }
+
+    .modal-btn-secondary:hover {
+        background: #f5f5f5;
+    }
+
+    @keyframes fadeIn {
+        to {
+            opacity: 1;
+        }
+    }
+
+    @keyframes slideUp {
+        to {
+            transform: translateY(0);
+        }
+    }
+</style>
+
+<body>
+
+    <!--     <div id="customModal" class="modal-overlay">
+        <div class="modal-container">
+            <div class="modal-header">
+                Account Activation Required
+            </div>
+            <div class="modal-body">
+                <p>Your account is not fully activated yet. To access all premium features and content,
+                    please complete your activation process by transferring $2 USDT (BEP20) Activation Fee</p>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn modal-btn-secondary" onclick="closeModal()">Later</button>
+                <a class="modal-btn modal-btn-primary" href="https://binano.co/user/accountactivation/index">Complete Activation</a>
+            </div>
+        </div>
+    </div>
+     -->
+
+
+
+
+
+
+
+    <!-- layout start -->
+
+    <div class="w-full layout-wrapper active" style="background-color: black;">
+        <div class="w-full flex relative">
+            <aside
+                class="block xl:block sm:hidden sidebar-wrapper w-[308px] fixed top-0 bg-white dark:bg-darkblack-600 h-full z-30" style="background-color: black;">
+                <div
+                    class="sidebar-header relative border-r border-b   border-r-[#F7F7F7] border-b-[#F7F7F7] dark:border-darkblack-400 w-full h-[108px] flex items-center pl-[50px] z-30">
+                    <a href="#">
+                        <img src="https://binano.co/assets/admin/assets/images/logo/logo-color.svg" class="block dark:hidden" alt="logo" style="max-width:80%;" />
+                        <img src="https://binano.co/assets/admin/assets/images/logo/logo-white.svg" class="hidden dark:block " alt="logo" style="max-width:80%;" />
+                    </a>
+                    <button type="button" class="drawer-btn absolute right-0 top-auto" title="Ctrl+b">
+                        <span>
+                            <svg class="stroke-bgray-900 dark:stroke-gray-300" width="24" height="24"
+                                viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M3 6H21" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                <path d="M3 12H21" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                <path d="M3 18H21" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+
+                        </span>
+                    </button>
+                </div>
+                <div class="sidebar-body pl-[48px] pt-[14px] w-full relative z-30 h-screen overflow-style-none overflow-y-scroll pb-[200px]" style="background-color: black;">
+                    <div class="nav-wrapper pr-[50px] mb-[36px]">
+                        <div class="item-wrapper mb-5">
+                            <!-- <h4
+                                class="text-sm font-medium dark:text-bgray-50 text-bgray-700 border-b dark:border-darkblack-400 border-bgray-200 leading-7">
+                                Menu
+                            </h4> -->
+                            <ul class="mt-2.5">
+                                <li class="item py-[11px] text-white">
+                                    <a href="https://binano.co/account-dashboard">
+                                        <div class="flex items-center justify-between">
+                                            <div class="flex space-x-2.5 items-center">
+                                                <span class="item-ico">
+                                                    <svg class="stroke-white" width="24" height="24"
+                                                        viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                        <path d="M3 3H10V10H3V3Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                        <path d="M14 3H21V7H14V3Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                        <path d="M14 11H21V21H14V11Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                        <path d="M3 14H10V21H3V14Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                    </svg>
+                                                </span>
+                                                <span class="item-text text-lg font-medium leading-none">Dashboards</span>
+                                            </div>
+                                            <span>
+                                            
+                                            </span>
+                                        </div>
+                                    </a>
+                                </li>
+
+                                <li class="item py-[11px] text-white">
+                                    <a href="https://binano.co/payments/create">
+                                        <div class="flex items-center justify-between">
+                                            <div class="flex space-x-2.5 items-center">
+                                                <span class="item-ico">
+                                                    <svg class="stroke-white" width="24" height="24"
+                                                        viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                        <path d="M12 12C14.7614 12 17 9.76142 17 7C17 4.23858 14.7614 2 12 2C9.23858 2 7 4.23858 7 7C7 9.76142 9.23858 12 12 12Z"
+                                                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                        <path d="M4 22V20C4 17.7909 5.79086 16 8 16H12"
+                                                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                        <path d="M16 19L18 21L22 17"
+                                                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                    </svg>
+                                                </span>
+                                                <span class="item-text text-lg font-medium leading-none">Account Activation</span>
+                                            </div>
+                                            <span>
+                                            
+                                            </span>
+                                        </div>
+                                    </a>
+                                </li>
+
+                                <!-- Activation Info -->
+                                <li class="item py-[11px] text-white">
+                                    <a href="https://binano.co/user/activation-details">
+                                        <div class="flex items-center justify-between">
+                                            <div class="flex space-x-2.5 items-center">
+                                                <span class="item-ico">
+                                                    <svg class="stroke-white" width="24" height="24" fill="none" viewBox="0 0 24 24"
+                                                        xmlns="http://www.w3.org/2000/svg">
+                                                        <path d="M12 12C14.7614 12 17 9.76142 17 7C17 4.23858 14.7614 2 12 2C9.23858 2 7 4.23858 7 7C7 9.76142 9.23858 12 12 12Z"
+                                                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                        <path d="M4 22V20C4 17.7909 5.79086 16 8 16H12"
+                                                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                        <circle cx="18" cy="18" r="3"
+                                                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                        <path d="M18 17V19"
+                                                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                        <path d="M18 15.5H18.01"
+                                                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                    </svg>
+                                                </span>
+                                                <span class="item-text text-lg font-medium leading-none">Activation Info</span>
+                                            </div>
+                                            <span>
+                                            
+                                            </span>
+                                        </div>
+                                    </a>
+                                </li>
+
+                                <!-- Team -->
+                                <li class="item py-[11px] text-white">
+                                    <a href="https://binano.co/user/referral/user">
+                                        <div class="flex items-center justify-between">
+                                            <div class="flex space-x-2.5 items-center">
+                                                <span class="item-ico">
+                                                    <svg class="stroke-white" width="24" height="24" fill="none" viewBox="0 0 24 24"
+                                                        xmlns="http://www.w3.org/2000/svg">
+                                                        <path d="M7 7C7 5.34315 8.34315 4 10 4C11.6569 4 13 5.34315 13 7C13 8.65685 11.6569 10 10 10C8.34315 10 7 8.65685 7 7Z"
+                                                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                        <path d="M17 8C17 6.34315 18.3431 5 20 5C21.6569 5 23 6.34315 23 8C23 9.65685 21.6569 11 20 11C18.3431 11 17 9.65685 17 8Z"
+                                                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                        <path d="M2 20C2 16.6863 4.68629 14 8 14H12C15.3137 14 18 16.6863 18 20"
+                                                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                        <path d="M15.5 14.5C16.3284 14.5 18.5 14.5 21 16C21.6667 16.3889 22.5 17.4 22.5 20"
+                                                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                    </svg>
+                                                </span>
+                                                <span class="item-text text-lg font-medium leading-none">Team</span>
+                                            </div>
+                                            <span>
+                                            
+                                            </span>
+                                        </div>
+                                    </a>
+                                </li>
+                                <li class="item py-[11px] text-white">
+                                    <a href="https://binano.co/plans">
+                                        <div class="flex items-center justify-between">
+                                            <div class="flex space-x-2.5 items-center">
+                                                <span class="item-ico">
+                                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                        <rect x="3" y="3" width="5" height="18" rx="1" fill="white" />
+                                                        <rect x="10" y="6" width="5" height="15" rx="1" fill="white" />
+                                                        <rect x="17" y="9" width="5" height="12" rx="1" fill="white" />
+                                                    </svg>
+
+                                                </span>
+                                                <span class="item-text text-lg font-medium leading-none">Upgrades Plans</span>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </li>
+                                <li class="item py-[11px] text-white">
+                                    <a href="https://binano.co/planteam">
+                                        <div class="flex items-center justify-between">
+                                            <div class="flex space-x-2.5 items-center">
+                                                <span class="item-ico">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="white" viewBox="0 0 24 24">
+                                                        <path d="M21 16V8a2 2 0 0 0-1-1.73L13 2.27a2 2 0 0 0-2 0L4 6.27A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.73z" />
+                                                    </svg>
+
+
+                                                </span>
+                                                <span class="item-text text-lg font-medium leading-none"> Package & Team</span>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </li>
+                                <li class="item py-[11px] text-white">
+                                    <a href="https://binano.co/user/p2p">
+                                        <div class="flex items-center justify-between">
+                                            <div class="flex space-x-2.5 items-center">
+                                                <span class="item-ico">
+                                                    <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                                        <circle cx="12" cy="12" r="9"></circle>
+                                                        <path d="M8 10h7l-2-2"></path>
+                                                        <path d="M16 14H9l2 2"></path>
+                                                    </svg>
+                                                </span>
+                                                <span class="item-text text-lg font-medium leading-none">P2P Wallet</span>
+                                            </div>
+                                            <span>
+
+                                            </span>
+                                        </div>
+                                    </a>
+                                </li>
+
+                                <li class="item py-[11px] text-white">
+                                    <a href="https://binano.co/user/accountactivation/index">
+                                        <div class="flex items-center justify-between">
+                                            <div class="flex space-x-2.5 items-center">
+                                                <span class="item-ico">
+                                                    <svg class="stroke-white" width="24" height="24"
+                                                        viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                        <path d="M10.59 13.41L9.17 14.83C7.39 16.61 4.61 16.61 2.83 14.83C1.05 13.05 1.05 10.27 2.83 8.49L5.66 5.66C7.44 3.88 10.22 3.88 12 5.66L13.41 7.07"
+                                                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                        <path d="M13.41 10.59L14.83 9.17C16.61 7.39 19.39 7.39 21.17 9.17C22.95 10.95 22.95 13.73 21.17 15.51L18.34 18.34C16.56 20.12 13.78 20.12 12 18.34L10.59 16.93"
+                                                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                    </svg>
+                                                </span>
+                                                <span class="item-text text-lg font-medium leading-none">Withdrawal Info</span>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </li>
+                                 <li class="item py-[11px] text-white">
+                                    <a href="https://binano.co/user/accountactivation/history">
+                                        <div class="flex items-center justify-between">
+                                            <div class="flex space-x-2.5 items-center">
+                                                <span class="item-ico">
+                                                    <svg class="stroke-white" width="24" height="24"
+                                                        viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                        <path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                    </svg>
+                                                </span>
+                                                <span class="item-text text-lg font-medium leading-none">Wallet History</span>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </li>
+
+                                <li class="item py-[11px] text-white">
+                                    <a href="https://binano.co/user/withdrawal">
+                                        <div class="flex items-center justify-between">
+                                            <div class="flex space-x-2.5 items-center">
+                                                <span class="item-ico">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="currentColor">
+                                                        <path d="M21 12l-4-4v3H8v2h9v3l4-4z" />
+                                                        <path d="M3 5h14a2 2 0 012 2v2h-2V7H3v10h14v-2h2v2a2 2 0 01-2 2H3a2 2 0 01-2-2V7a2 2 0 012-2z" />
+                                                    </svg>
+                                                </span>
+                                                <span class="item-text text-lg font-medium leading-none">Withdrawal</span>
+                                            </div>
+                                            <span>
+                                            
+                                            </span>
+                                        </div>
+                                    </a>
+                                </li>
+                                <li class="item py-[11px] text-white">
+                                    <a href="https://binano.co/user/staking">
+                                        <div class="flex items-center justify-between">
+                                            <div class="flex space-x-2.5 items-center">
+                                                <span class="item-ico">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="white" viewBox="0 0 24 24">
+                                                        <path d="M17 8h-1V6a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v10a2 
+                                                            2 0 0 0 2 2h10a2 2 0 0 0 2-2V10a2 2 0 
+                                                            0 0-2-2zm-5 9a2 2 0 1 1 0-4 2 2 0 0 1 0 
+                                                            4zm3-9H9V6a3 3 0 0 1 6 0v2z" />
+                                                    </svg>
+
+                                                </span>
+                                                <span class="item-text text-lg font-medium leading-none">Staking</span>
+                                            </div>
+                                            <span>
+                                            
+                                            </span>
+                                        </div>
+                                    </a>
+                                </li>
+
+
+                            </ul>
+                        </div>
+                        <div class="item-wrapper mb-5">
+                            <h4
+                                class="text-sm font-medium text-bgray-700 dark:text-bgray-50 border-b border-bgray-200 dark:border-darkblack-400 leading-7 text-white">
+                                Help
+                            </h4>
+                            <ul class="mt-2.5">
+
+                                <li class="item py-[11px] text-white">
+                                    <a href="https://binano.co/settings/index">
+                                        <div class="flex items-center justify-between">
+                                            <div class="flex space-x-2.5 items-center">
+                                                <span class="item-ico">
+                                                    <svg class="stroke-white" width="24" height="24" fill="none"
+                                                        viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                                        <path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.01c1.54-.89 3.306.876 2.416 2.416a1.724 1.724 0 0 0 1.011 2.573c1.755.426 1.755 2.924 0 3.35a1.724 1.724 0 0 0-1.011 2.573c.89 1.54-.877 3.306-2.416 2.416a1.724 1.724 0 0 0-2.573 1.011c-.426 1.755-2.924 1.755-3.35 0a1.724 1.724 0 0 0-2.573-1.011c-1.54.89-3.306-.876-2.416-2.416a1.724 1.724 0 0 0-1.011-2.573c-1.755-.426-1.755-2.924 0-3.35a1.724 1.724 0 0 0 1.011-2.573c-.89-1.54.876-3.306 2.416-2.416a1.724 1.724 0 0 0 2.573-1.01z"
+                                                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                        <path d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"
+                                                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                    </svg>
+                                                </span>
+                                                <span class="item-text text-lg font-medium leading-none">Setting</span>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </li>
+                                  <li class="item py-[11px] text-white">
+                                    <a href="https://binano.co/user/security-pin">
+                                        <div class="flex items-center justify-between">
+                                            <div class="flex space-x-2.5 items-center">
+                                                <span class="item-ico">
+                                                    <svg class="stroke-white" width="24" height="24" fill="none"
+                                                        viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                                        <path d="M12 15C13.6569 15 15 13.6569 15 12C15 10.3431 13.6569 9 12 9C10.3431 9 9 10.3431 9 12C9 13.6569 10.3431 15 12 15Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                                        <path d="M12 1V3M12 21V23M4.22 4.22L5.64 5.64M18.36 18.36L19.78 19.78M1 12H3M21 12H23M4.22 19.78L5.64 18.36M18.36 5.64L19.78 4.22" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                                    </svg>
+                                                </span>
+                                                <span class="item-text text-lg font-medium leading-none">Security PIN</span>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </li>
+                                
+                            </ul>
+                        </div>
+                        <div class="item-wrapper mb-5">
+                            <h4
+                                class="text-sm text-white font-medium text-bgray-700 dark:text-bgray-50 border-b border-bgray-200 dark:border-darkblack-400 leading-7">
+                                Others
+                            </h4>
+                            <ul class="mt-2.5">
+
+                                <li class="item py-[11px] text-white">
+                                    <form action="https://binano.co/logout" method="POST" id="logout-form">
+                                        <input type="hidden" name="_token" value="eqWqG7UshDLAg6Pfv7r9rKXtMkR62So5GnjxevWD" autocomplete="off">                                        <button type="submit" class="w-full text-left">
+                                            <div class="flex items-center justify-between">
+                                                <div class="flex space-x-2.5 items-center">
+                                                    <span class="item-ico">
+                                                        <svg class="stroke-white" width="24" height="24" fill="none"
+                                                            viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                                            <path d="M15 3H5C4.44772 3 4 3.44772 4 4V20C4 20.5523 4.44772 21 5 21H15"
+                                                                stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                            <path d="M10 17L15 12L10 7"
+                                                                stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                        </svg>
+                                                    </span>
+                                                    <span class="item-text text-lg font-medium leading-none">Logout</span>
+                                                </div>
+                                            </div>
+                                        </button>
+                                    </form>
+                                </li>
+
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <aside class="sm:block hidden relative w-[96px] bg-white dark:bg-black">
+                <div class="w-full sidebar-wrapper-collapse relative top-0 z-30">
+                    <div
+                        class="sidebar-header bg-white dark:bg-darkblack-600 dark:border-darkblack-500 sticky top-0 border-r border-b border-r-[#F7F7F7] border-b-[#F7F7F7] w-full h-[108px] flex items-center justify-center z-20">
+                        <a href="#">
+                            <img src="https://binano.co/assets/admin/assets/images/logo/logo-short.svg" class="dark:hidden block" alt="logo" style="max-width:80%;" />
+                            <img src="https://binano.co/assets/admin/assets/images/logo/logo-short-white.svg" class="hidden dark:block" alt="logo" style="max-width:80%;" />
+                        </a>
+                    </div>
+                    <div class="sidebar-body pt-[14px] w-full">
+                        <div class="flex flex-col items-center">
+                            <div class="nav-wrapper mb-[36px]">
+                                <div class="item-wrapper mb-5">
+                                    <ul class="mt-2.5 flex justify-center items-center flex-col">
+                                        <li class="item py-[11px] px-[43px]">
+                                            <a href="#">
+                                                <span class="item-ico">
+                                                    <svg class="stroke-bgray-900 dark:stroke-gray-300" width="24" height="24"
+                                                        viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                        <path d="M3 3H10V10H3V3Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                        <path d="M14 3H21V7H14V3Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                        <path d="M14 11H21V21H14V11Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                        <path d="M3 14H10V21H3V14Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                    </svg>
+
+
+                                                </span>
+                                            </a>
+                                            <ul
+                                                class="sub-menu border-l border-success-100 bg-white px-5 py-2 rounded-lg shadow-lg min-w-[200px]">
+                                                <li>
+                                                    <a href="https://binano.co/account-dashboard"
+                                                        class="text-md font-medium text-bgray-600 py-1.5 inline-block hover:text-bgray-800">Dashboard
+                                                    </a>
+                                                </li>
+                                                <!-- <li>
+                                                    <a href="#"
+                                                        class="text-md font-medium text-bgray-600 py-1.5 inline-block hover:text-bgray-800">Inbox</a>
+                                                </li>
+                                                <li>
+                                                    <a href="#"
+                                                        class="text-md font-medium text-bgray-600 py-1.5 inline-block hover:text-bgray-800">Integrations</a>
+                                                </li> -->
+                                            </ul>
+                                        </li>
+                                        <!-- <li class="item py-[11px] px-[43px]">
+                                            <a href="#">
+                                                <span class="item-ico">
+                                                    <svg class="stroke-bgray-900 dark:stroke-gray-300" width="24" height="24"
+                                                        viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                        <path d="M10.59 13.41L9.17 14.83C7.39 16.61 4.61 16.61 2.83 14.83C1.05 13.05 1.05 10.27 2.83 8.49L5.66 5.66C7.44 3.88 10.22 3.88 12 5.66L13.41 7.07"
+                                                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                        <path d="M13.41 10.59L14.83 9.17C16.61 7.39 19.39 7.39 21.17 9.17C22.95 10.95 22.95 13.73 21.17 15.51L18.34 18.34C16.56 20.12 13.78 20.12 12 18.34L10.59 16.93"
+                                                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                    </svg>
+                                                    <ul
+                                                        class="sub-menu border-l border-success-100 bg-white px-5 py-2 rounded-lg shadow-lg min-w-[200px]">
+                                                        <li>
+                                                            <a href="https://binano.co/user/referral"
+                                                                class="text-md font-medium text-bgray-600 py-1.5 inline-block hover:text-bgray-800">Referral Link
+                                                            </a>
+                                                        </li>
+                                                    </ul>
+                                                </span>
+                                            </a>
+                                        </li> -->
+
+                                    </ul>
+                                </div>
+                               <div class="item-wrapper mb-5">
+                                    <ul class="mt-2.5 flex justify-center items-center flex-col">
+                                        <li class="item py-[11px] px-[43px]">
+                                            <a href="#">
+                                                <span class="item-ico">
+                                                    <svg class="stroke-bgray-900 dark:stroke-gray-300" width="24" height="24"
+                                                        viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                        <path d="M12 12C14.7614 12 17 9.76142 17 7C17 4.23858 14.7614 2 12 2C9.23858 2 7 4.23858 7 7C7 9.76142 9.23858 12 12 12Z"
+                                                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                        <path d="M4 22V20C4 17.7909 5.79086 16 8 16H12"
+                                                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                        <path d="M16 19L18 21L22 17"
+                                                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                    </svg>
+
+                                                </span>
+                                            </a>
+                                            <ul
+                                                class="sub-menu border-l border-success-100 bg-white px-5 py-2 rounded-lg shadow-lg min-w-[200px]">
+                                                <li>
+                                                    <a href="https://binano.co/payments/create"
+                                                        class="text-md font-medium text-bgray-600 py-1.5 inline-block hover:text-bgray-800">Account Activation</a>
+                                                </li>
+
+                                            </ul>
+                                        </li>
+                                        <li class="item py-[11px] px-[43px]">
+                                            <a href="https://binano.co/settings/index">
+                                                <span class="item-ico">
+                                                    <svg class="stroke-bgray-900 dark:stroke-gray-300" width="24" height="24"
+                                                        viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                        <!-- User Circle -->
+                                                        <path d="M12 12C14.7614 12 17 9.76142 17 7C17 4.23858 14.7614 2 12 2C9.23858 2 7 4.23858 7 7C7 9.76142 9.23858 12 12 12Z"
+                                                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                        <!-- Bottom semi circle (user account base) -->
+                                                        <path d="M4 22V20C4 17.7909 5.79086 16 8 16H12"
+                                                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                        <!-- Info circle -->
+                                                        <circle cx="18" cy="18" r="3"
+                                                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                        <!-- Info "i" line -->
+                                                        <path d="M18 17V19"
+                                                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                        <path d="M18 15.5H18.01"
+                                                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                    </svg>
+
+                                                </span>
+                                            </a>
+                                            <ul
+                                                class="sub-menu border-l border-success-100 bg-white px-5 py-2 rounded-lg shadow-lg min-w-[200px]">
+                                                <li>
+                                                    <a href="https://binano.co/user/activation-details"
+                                                        class="text-md font-medium text-bgray-600 py-1.5 inline-block hover:text-bgray-800">Activation Info</a>
+                                                </li>
+
+                                            </ul>
+                                        </li>
+                                        <li class="item py-[11px] px-[43px]">
+                                            <a href="#">
+                                                <svg class="stroke-bgray-900 dark:stroke-gray-300" width="24" height="24"
+                                                    viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                    <!-- Left User -->
+                                                    <path d="M7 7C7 5.34315 8.34315 4 10 4C11.6569 4 13 5.34315 13 7C13 8.65685 11.6569 10 10 10C8.34315 10 7 8.65685 7 7Z"
+                                                        stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                    <!-- Right User -->
+                                                    <path d="M17 8C17 6.34315 18.3431 5 20 5C21.6569 5 23 6.34315 23 8C23 9.65685 21.6569 11 20 11C18.3431 11 17 9.65685 17 8Z"
+                                                        stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                    <!-- Left Body -->
+                                                    <path d="M2 20C2 16.6863 4.68629 14 8 14H12C15.3137 14 18 16.6863 18 20"
+                                                        stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                    <!-- Right Body -->
+                                                    <path d="M15.5 14.5C16.3284 14.5 18.5 14.5 21 16C21.6667 16.3889 22.5 17.4 22.5 20"
+                                                        stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                </svg>
+
+                                                </span>
+                                            </a>
+                                            <ul
+                                                class="sub-menu border-l border-success-100 bg-white px-5 py-2 rounded-lg shadow-lg min-w-[200px]">
+                                                <li>
+                                                    <a href="https://binano.co/user/referral/user"
+                                                        class="text-md font-medium text-bgray-600 py-1.5 inline-block hover:text-bgray-800">Team</a>
+                                                </li>
+
+                                            </ul>
+                                        </li>
+                                        <!-- Upgrade Plan -->
+                                        <li class="item py-[11px] px-[43px]">
+                                            <a href="#">
+                                                <span class="item-ico">
+                                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                        <rect x="3" y="3" width="5" height="18" rx="1" fill="white" />
+                                                        <rect x="10" y="6" width="5" height="15" rx="1" fill="white" />
+                                                        <rect x="17" y="9" width="5" height="12" rx="1" fill="white" />
+                                                    </svg>
+
+                                                </span>
+                                            </a>
+                                            <ul
+                                                class="sub-menu border-l border-success-100 bg-white px-5 py-2 rounded-lg shadow-lg min-w-[200px]">
+                                                <li>
+                                                    <a href="https://binano.co/plans"
+                                                        class="text-md font-medium text-bgray-600 py-1.5 inline-block hover:text-bgray-800">Upgrades Plan</a>
+                                                </li>
+
+                                            </ul>
+                                        </li>
+                                        <!-- Packages & Team  -->
+                                        <li class="item py-[11px] px-[43px]">
+                                            <a href="#">
+                                                <span class="item-ico">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="white" viewBox="0 0 24 24">
+                                                        <path d="M21 16V8a2 2 0 0 0-1-1.73L13 2.27a2 2 0 0 0-2 0L4 6.27A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.73z" />
+                                                    </svg>
+
+
+                                                </span>
+                                            </a>
+                                            <ul
+                                                class="sub-menu border-l border-success-100 bg-white px-5 py-2 rounded-lg shadow-lg min-w-[200px]">
+                                                <li>
+                                                    <a href="https://binano.co/planteam"
+                                                        class="text-md font-medium text-bgray-600 py-1.5 inline-block hover:text-bgray-800">Packages & Team</a>
+                                                </li>
+
+                                            </ul>
+                                        </li>
+                                        <!-- Withdrawal Info -->
+                                        <li class="item py-[11px] px-[43px]">
+                                            <a href="#">
+                                                <span class="item-ico">
+                                                    <svg class="stroke-white" width="24" height="24"
+                                                        viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                        <path d="M10.59 13.41L9.17 14.83C7.39 16.61 4.61 16.61 2.83 14.83C1.05 13.05 1.05 10.27 2.83 8.49L5.66 5.66C7.44 3.88 10.22 3.88 12 5.66L13.41 7.07"
+                                                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                        <path d="M13.41 10.59L14.83 9.17C16.61 7.39 19.39 7.39 21.17 9.17C22.95 10.95 22.95 13.73 21.17 15.51L18.34 18.34C16.56 20.12 13.78 20.12 12 18.34L10.59 16.93"
+                                                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                    </svg>
+                                                </span>
+                                            </a>
+                                            <ul
+                                                class="sub-menu border-l border-success-100 bg-white px-5 py-2 rounded-lg shadow-lg min-w-[200px]">
+                                                <li>
+                                                    <a href="https://binano.co/user/accountactivation/index"
+                                                        class="text-md font-medium text-bgray-600 py-1.5 inline-block hover:text-bgray-800">Withdrawal Info</a>
+                                                </li>
+
+                                            </ul>
+                                        </li>
+                                        <li class="item py-[11px] px-[43px]">
+                                            <a href="#">
+                                                <span class="item-ico">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="currentColor">
+                                                        <path d="M21 12l-4-4v3H8v2h9v3l4-4z" />
+                                                        <path d="M3 5h14a2 2 0 012 2v2h-2V7H3v10h14v-2h2v2a2 2 0 01-2 2H3a2 2 0 01-2-2V7a2 2 0 012-2z" />
+                                                    </svg>
+                                                </span>
+                                            </a>
+                                            <ul
+                                                class="sub-menu border-l border-success-100 bg-white px-5 py-2 rounded-lg shadow-lg min-w-[200px]">
+                                                <li>
+                                                    <a href="https://binano.co/user/withdrawal"
+                                                        class="text-md font-medium text-bgray-600 py-1.5 inline-block hover:text-bgray-800">Withdrawal</a>
+                                                </li>
+
+                                            </ul>
+                                        </li>
+                                        <li class="item py-[11px] px-[43px]">
+                                            <a href="#">
+                                                <span class="item-ico">
+                                                    <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                                        <circle cx="12" cy="12" r="9"></circle>
+                                                        <path d="M8 10h7l-2-2"></path>
+                                                        <path d="M16 14H9l2 2"></path>
+                                                    </svg>
+                                                </span>
+                                            </a>
+                                            <ul
+                                                class="sub-menu border-l border-success-100 bg-white px-5 py-2 rounded-lg shadow-lg min-w-[200px]">
+                                                <li>
+                                                    <a href="https://binano.co/user/p2p"
+                                                        class="text-md font-medium text-white py-1.5 inline-block hover:text-bgray-800">P2P Wallet</a>
+                                                </li>
+
+                                            </ul>
+                                        </li>
+                                        <li class="item py-[11px] px-[43px]">
+                                            <a href="#">
+                                                <span class="item-ico">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="white" viewBox="0 0 24 24">
+                                                        <path d="M17 8h-1V6a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v10a2 
+                                                            2 0 0 0 2 2h10a2 2 0 0 0 2-2V10a2 2 0 
+                                                            0 0-2-2zm-5 9a2 2 0 1 1 0-4 2 2 0 0 1 0 
+                                                            4zm3-9H9V6a3 3 0 0 1 6 0v2z" />
+                                                    </svg>
+
+                                                </span>
+                                            </a>
+                                            <ul
+                                                class="sub-menu border-l border-success-100 bg-white px-5 py-2 rounded-lg shadow-lg min-w-[200px]">
+                                                <li>
+                                                    <a href="https://binano.co/user/staking"
+                                                        class="text-md font-medium text-bgray-600 py-1.5 inline-block hover:text-bgray-800">Staking</a>
+                                                </li>
+
+                                            </ul>
+                                        </li>
+                                        
+                                        <li class="item py-[11px] px-[43px]">
+                                            <a href="https://binano.co/settings/index">
+                                                <span class="item-ico">
+                                                    <svg class="stroke-bgray-900 dark:stroke-gray-300" width="24" height="24"
+                                                        viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                        <path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.01c1.54-.89 3.306.876 2.416 2.416a1.724 1.724 0 0 0 1.011 2.573c1.755.426 1.755 2.924 0 3.35a1.724 1.724 0 0 0-1.011 2.573c.89 1.54-.877 3.306-2.416 2.416a1.724 1.724 0 0 0-2.573 1.011c-.426 1.755-2.924 1.755-3.35 0a1.724 1.724 0 0 0-2.573-1.011c-1.54.89-3.306-.876-2.416-2.416a1.724 1.724 0 0 0-1.011-2.573c-1.755-.426-1.755-2.924 0-3.35a1.724 1.724 0 0 0 1.011-2.573c-.89-1.54.876-3.306 2.416-2.416a1.724 1.724 0 0 0 2.573-1.01z"
+                                                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                        <path d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"
+                                                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                    </svg>
+
+                                                </span>
+                                            </a>
+
+                                        </li>
+                                        <li class="item py-[11px] px-[43px]">
+                                            <a href="">
+                                                <span class="item-ico">
+                                                    <svg class="stroke-bgray-900 dark:stroke-gray-300" width="24" height="24"
+                                                        viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                        <!-- Door/box shape -->
+                                                        <path d="M15 3H5C4.44772 3 4 3.44772 4 4V20C4 20.5523 4.44772 21 5 21H15"
+                                                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                        <!-- Arrow pointing right -->
+                                                        <path d="M10 17L15 12L10 7"
+                                                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                    </svg>
+
+                                                </span>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </aside>
+            <div class="body-wrapper dark:bg-darkblack-500 flex-1 overflow-x-hidden">
+                <header class="md:block hidden header-wrapper w-full fixed z-30">
+                    <div
+                        class="w-full h-[108px] dark:bg-darkblack-600 bg-white flex items-center justify-between 2xl:px-[76px] px-10 relative" style="background-color: black;">
+                        <button title="Ctrl+b" type="button" class="drawer-btn absolute left-0 top-auto transform rotate-180">
+                            <span>
+                                <svg class="stroke-bgray-900 dark:stroke-gray-300" width="24" height="24"
+                                    viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M3 6H21" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                    <path d="M3 12H21" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                    <path d="M3 18H21" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+
+                            </span>
+                        </button>
+                        <!--              page-title-->
+                        <div>
+                            <h3 class="lg:text-3xl text-xl dark:text-bgray-50 text-bgray-900 font-bold lg:leading-[36.4px] text-white">
+                                Dashboard
+                            </h3>
+                            <p class="lg:text-sm text-xs dark:text-bgray-50 text-bgray-600 font-medium lg:leading-[25.2px] text-white">
+                                Let’s check your update today
+                            </p>
+                        </div>
+                        <!--              search-bar-->
+                        <!--<div class="searchbar-wrapper">-->
+                        <!--    <div-->
+                        <!--        class="border border-transparent focus-within:border-yellow-400 lg:w-[400px] w-[300px] h-[56px] px-4 bg-black rounded-lg flex justify-between items-center" style="border: 1px solid #E8B312;">-->
+                        <!--        <div class="flex space-x-3.5 items-center w-full">-->
+                        <!--            <span>-->
+                        <!--                <svg class="stroke-white" width="20" height="20" viewBox="0 0 20 20"-->
+                        <!--                    fill="none" xmlns="http://www.w3.org/2000/svg">-->
+                        <!--                    <circle cx="9.786" cy="9.786" r="8.24" stroke-width="1.5" stroke-linecap="round"-->
+                        <!--                        stroke-linejoin="round" />-->
+                        <!--                    <path d="M15.518 15.945L18.748 19.167" stroke-width="1.5" stroke-linecap="round"-->
+                        <!--                        stroke-linejoin="round" />-->
+                        <!--                </svg>-->
+                        <!--            </span>-->
+                        <!--            <label for="search" class="w-full">-->
+                        <!--                <input type="text" id="search" placeholder="Search..."-->
+                        <!--                    class="search-input w-full bg-transparent border-none px-0 focus:outline-none focus:ring-0 text-sm text-white placeholder:text-gray-400 tracking-wide placeholder:font-semibold" />-->
+                        <!--            </label>-->
+                        <!--        </div>-->
+                        <!--        <div class="flex space-x-1.5 items-center">-->
+                        <!--            <span>-->
+                        <!--                <svg class="stroke-white" width="16" height="16" viewBox="0 0 16 16"-->
+                        <!--                    fill="none" xmlns="http://www.w3.org/2000/svg">-->
+                        <!--                    <path-->
+                        <!--                        d="M5.975 12.3875C5.975 12.8548 5.83644 13.3115 5.57685 13.7C5.31725 14.0885 4.94828 14.3914 4.51659 14.5702C4.0849 14.749 3.60988 14.7958 3.1516 14.7046C2.69332 14.6134 2.27236 14.3884 1.94196 14.058C1.61156 13.7276 1.38655 13.3067 1.2954 12.8484C1.20424 12.3901 1.25102 11.9151 1.42984 11.4834C1.60865 11.0517 1.91146 10.6827 2.29997 10.4232C2.68848 10.1636 3.14524 10.025 3.6125 10.025H12.3875C12.8548 10.025 13.3115 10.1636 13.7 10.4232C14.0885 10.6827 14.3914 11.0517 14.5702 11.4834C14.749 11.9151 14.7958 12.3901 14.7046 12.8484C14.6134 13.3067 14.3884 13.7276 14.058 14.058C13.7276 14.3884 13.3067 14.6134 12.8484 14.7046C12.3901 14.7958 11.9151 14.749 11.4834 14.5702C11.0517 14.3914 10.6827 14.0885 10.4232 13.7C10.1636 13.3115 10.025 12.8548 10.025 12.3875V3.6125C10.025 3.14524 10.1636 2.68848 10.4232 2.29997C10.6827 1.91146 11.0517 1.60865 11.4834 1.42984C11.9151 1.25102 12.3901 1.20424 12.8484 1.2954C13.3067 1.38655 13.7276 1.61156 14.058 1.94196C14.3884 2.27236 14.6134 2.69332 14.7046 3.1516C14.7958 3.60988 14.749 4.0849 14.5702 4.51659C14.3914 4.94828 14.0885 5.31725 13.7 5.57685C13.3115 5.83644 12.8548 5.975 12.3875 5.975H3.6125C3.14524 5.975 2.68848 5.83644 2.29997 5.57685C1.91146 5.31725 1.60865 4.94828 1.42984 4.51659C1.25102 4.0849 1.20424 3.60988 1.2954 3.1516C1.38655 2.69332 1.61156 2.27236 1.94196 1.94196C2.27236 1.61156 2.69332 1.38655 3.1516 1.2954C3.60988 1.20424 4.0849 1.25102 4.51659 1.42984C4.94828 1.60865 5.31725 1.91146 5.57685 2.29997C5.83644 2.68848 5.975 3.14524 5.975 3.6125V12.3875Z"-->
+                        <!--                        stroke-width="1.5" />-->
+                        <!--                </svg>-->
+                        <!--            </span>-->
+                        <!--            <span class="text-base text-white font-semibold">K</span>-->
+                        <!--        </div>-->
+                        <!--    </div>-->
+                        <!--</div>-->
+
+                        <!--  quick access-->
+                        <div class="quick-access-wrapper relative">
+                            <div class="flex space-x-[43px] items-center">
+                                <div class="xl:flex hidden space-x-5 items-center">
+
+                                    <button onclick="notificationAction()" id="notification-btn" type="button"
+                                        class="w-[52px] h-[52px] rounded-[12px] border border-success-300 dark:border-darkblack-400 flex justify-center items-center relative">
+                                        <span
+                                            class="w-3.5 h-3.5 rounded-full bg-bgray-300 dark:bg-bgray-600 dark:border-none border-2 border-white absolute -right-[5px] -top-[2px]">
+                                        </span>
+                                        <svg class="fill-bgray-900 dark:fill-white" width="24" height="25" viewBox="0 0 24 25" fill="none"
+                                            xmlns="http://www.w3.org/2000/svg">
+                                            <path
+                                                d="M19.9718 6.78149L19.2803 7.07178L19.9718 6.78149ZM19.3571 7.25473C19.5174 7.63666 19.957 7.81631 20.3389 7.65599C20.7209 7.49567 20.9005 7.05609 20.7402 6.67416L19.3571 7.25473ZM16.7784 2.77061C16.3937 2.61687 15.9573 2.80404 15.8036 3.18867C15.6498 3.5733 15.837 4.00973 16.2216 4.16347L16.7784 2.77061ZM16.6672 3.53388L16.3889 4.23031L16.6672 3.53388ZM4.0768 6.78149L4.76834 7.07178L4.0768 6.78149ZM3.30846 6.67416C3.14813 7.05609 3.32778 7.49567 3.70971 7.65599C4.09164 7.81631 4.53122 7.63666 4.69154 7.25473L3.30846 6.67416ZM7.82701 4.16347C8.21164 4.00973 8.39881 3.5733 8.24507 3.18867C8.09134 2.80405 7.65491 2.61687 7.27028 2.77061L7.82701 4.16347ZM7.38142 3.53388L7.10305 2.83745V2.83745L7.38142 3.53388ZM18.2395 9.93743L17.4943 10.0221V10.0221L18.2395 9.93743ZM18.6867 13.8746L19.4319 13.7899V13.7899L18.6867 13.8746ZM5.31328 13.8746L4.56807 13.7899L5.31328 13.8746ZM5.76046 9.93743L6.50567 10.0221L5.76046 9.93743ZM4.44779 15.83L3.87686 15.3436H3.87686L4.44779 15.83ZM19.5522 15.83L18.9813 16.3164L18.9813 16.3164L19.5522 15.83ZM14.2699 5.33931H13.5199C13.5199 5.65996 13.7238 5.94513 14.0272 6.04893L14.2699 5.33931ZM9.73005 5.33931L9.97284 6.04893C10.2762 5.94513 10.4801 5.65996 10.4801 5.33931H9.73005ZM15.7022 21.2175C15.8477 20.8296 15.6512 20.3973 15.2634 20.2518C14.8755 20.1064 14.4432 20.3029 14.2978 20.6907L15.7022 21.2175ZM9.70223 20.6907C9.55678 20.3029 9.12446 20.1064 8.73663 20.2518C8.34879 20.3973 8.15231 20.8296 8.29777 21.2175L9.70223 20.6907ZM19.2803 7.07178L19.3571 7.25473L20.7402 6.67416L20.6634 6.4912L19.2803 7.07178ZM16.2216 4.16347L16.3889 4.23031L16.9456 2.83745L16.7784 2.77061L16.2216 4.16347ZM20.6634 6.4912C19.9638 4.82468 18.6244 3.50849 16.9456 2.83745L16.3889 4.23031C17.6948 4.7523 18.7364 5.77599 19.2803 7.07178L20.6634 6.4912ZM3.38526 6.4912L3.30846 6.67416L4.69154 7.25473L4.76834 7.07178L3.38526 6.4912ZM7.27028 2.77061L7.10305 2.83745L7.65979 4.23031L7.82701 4.16347L7.27028 2.77061ZM4.76834 7.07178C5.31227 5.77599 6.35384 4.7523 7.65979 4.23031L7.10305 2.83745C5.4242 3.50849 4.08481 4.82468 3.38526 6.4912L4.76834 7.07178ZM17.7772 18.2056H6.22281V19.7056H17.7772V18.2056ZM17.4943 10.0221L17.9415 13.9592L19.4319 13.7899L18.9847 9.85279L17.4943 10.0221ZM6.05849 13.9592L6.50567 10.0221L5.01526 9.85279L4.56807 13.7899L6.05849 13.9592ZM5.01872 16.3164C5.59608 15.6386 5.96025 14.8241 6.05849 13.9592L4.56807 13.7899C4.50522 14.3432 4.2708 14.8812 3.87686 15.3436L5.01872 16.3164ZM17.9415 13.9592C18.0398 14.8241 18.4039 15.6386 18.9813 16.3164L20.1231 15.3436C19.7292 14.8812 19.4948 14.3432 19.4319 13.7899L17.9415 13.9592ZM6.22281 18.2056C5.5675 18.2056 5.10418 17.8817 4.89044 17.5053C4.68417 17.1421 4.68715 16.7056 5.01872 16.3164L3.87686 15.3436C3.11139 16.2422 3.0877 17.3685 3.5861 18.2461C4.07704 19.1105 5.04975 19.7056 6.22281 19.7056V18.2056ZM17.7772 19.7056C18.9503 19.7056 19.923 19.1105 20.4139 18.2461C20.9123 17.3685 20.8886 16.2422 20.1231 15.3436L18.9813 16.3164C19.3129 16.7056 19.3158 17.1421 19.1096 17.5053C18.8958 17.8817 18.4325 18.2056 17.7772 18.2056V19.7056ZM15.0199 5.33931V5.23567H13.5199V5.33931H15.0199ZM18.9847 9.85279C18.7054 7.39374 16.8802 5.43969 14.5127 4.6297L14.0272 6.04893C15.9445 6.70491 17.2914 8.23516 17.4943 10.0221L18.9847 9.85279ZM10.4801 5.33931V5.23567H8.98005V5.33931H10.4801ZM6.50567 10.0221C6.70863 8.23516 8.05551 6.70491 9.97284 6.04893L9.48727 4.6297C7.1198 5.43969 5.29456 7.39374 5.01526 9.85279L6.50567 10.0221ZM12 3.71741C12.84 3.71741 13.5199 4.39768 13.5199 5.23567H15.0199C15.0199 3.56821 13.6673 2.21741 12 2.21741V3.71741ZM12 2.21741C10.3327 2.21741 8.98005 3.56821 8.98005 5.23567H10.4801C10.4801 4.39768 11.16 3.71741 12 3.71741V2.21741ZM14.2978 20.6907C13.9752 21.5508 13.0849 22.2026 12 22.2026V23.7026C13.6851 23.7026 15.1514 22.686 15.7022 21.2175L14.2978 20.6907ZM12 22.2026C10.9151 22.2026 10.0248 21.5508 9.70223 20.6907L8.29777 21.2175C8.84856 22.686 10.3149 23.7026 12 23.7026V22.2026Z" />
+                                        </svg>
+                                    </button>
+                                    <button onclick="messageAction()" type="button" id="message-btn"
+                                        class="w-[52px] h-[52px] rounded-[12px] border border-success-300 dark:border-darkblack-400 flex justify-center items-center relative">
+                                        <span
+                                            class="w-3.5 h-3.5 rounded-full bg-error-300 border-2 border-white absolute -right-[5px] -top-[2px] dark:border-none"></span>
+                                        <svg class="stroke-bgray-900 dark:stroke-white" width="24" height="24" viewBox="0 0 24 24"
+                                            fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path
+                                                d="M2 12V7C2 4.79086 3.79086 3 6 3H18C20.2091 3 22 4.79086 22 7V17C22 19.2091 20.2091 21 18 21H8M6 8L9.7812 10.5208C11.1248 11.4165 12.8752 11.4165 14.2188 10.5208L18 8M2 15H8M2 18H8"
+                                                stroke-width="1.5" stroke-linecap="round" />
+                                        </svg>
+                                    </button>
+                                    <!-- <button onclick="storeAction()" type="button" id="store-btn"
+                                        class="w-[52px] h-[52px] rounded-[12px] border border-success-300 dark:border-darkblack-400 flex justify-center items-center relative">
+                                        <span
+                                            class="w-3.5 h-3.5 rounded-full bg-bgray-300 border-2 border-white absolute -right-[5px] -top-[2px] dark:bg-bgray-600 dark:border-none "></span>
+                                        <svg class="stroke-bgray-900 dark:stroke-white" width="24" height="24" viewBox="0 0 24 24"
+                                            fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path
+                                                d="M4 11H20M4 11C2.89543 11 2 10.1046 2 9V8C2 6.89543 2.89543 6 4 6H20C21.1046 6 22 6.89543 22 8V9C22 10.1046 21.1046 11 20 11M4 11L4 20C4 21.1046 4.89543 22 6 22H18C19.1046 22 20 21.1046 20 20V11M12 6H16C17.1046 6 18 5.10457 18 4C18 2.89543 17.1046 2 16 2C13.7909 2 12 3.79086 12 6ZM12 6H8C6.89543 6 6 5.10457 6 4C6 2.89543 6.89543 2 8 2C10.2091 2 12 3.79086 12 6ZM12 6V22"
+                                                stroke-width="1.5" stroke-linecap="round" />
+                                        </svg>
+                                    </button> -->
+                                </div>
+                                <div class="xl:block hidden h-[48px] w-[1px] bg-bgray-300 dark:bg-darkblack-400"></div>
+                                <!--                author-->
+                                <div onclick="profileAction()" class="flex lg:space-x-3 space-x-0 cursor-pointer">
+                                    <div class="w-[52px] h-[52px] rounded-xl border border-bgray-300 overflow-hidden">
+                                        
+                                        <img class="object-cover w-12 h-12 rounded-full" src="https://binano.co/assets/admin/assets/images/avatar/profile-52x52.png" alt="avatar" />
+                                    </div>
+                                    <div class="2xl:block hidden">
+                                        <div class="flex space-x-2.5 items-center">
+                                            <h3 class="text-base text-white font-bold leading-[28px]">
+                                                test
+                                            </h3>
+                                            <span>
+                                                <svg class="stroke-white" width="24" height="24" viewBox="0 0 24 24"
+                                                    fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                    <path d="M7 10L12 14L17 10" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                                </svg>
+                                            </span>
+                                        </div>
+                                        <p class="text-sm font-medium leading-[20px] text-white">
+                                            test
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                            <!--                notification ,message, store-->
+                            <div class="notification-popup-wrapper">
+                                <div onclick="notificationAction()" id="noti-outside" class="w-full h-full fixed -left-[43px] top-0 hidden"></div>
+                                <div id="notification-box"
+                                    style="filter: drop-shadow(12px 12px 40px rgba(0, 0, 0, 0.08));"
+                                    class="w-[400px] bg-white dark:bg-darkblack-600 absolute -left-[347px] top-[81px] rounded-lg hidden">
+                                    <div class="w-full pt-[66px] pb-[75px] relative">
+                                        <div class="w-full h-[66px] flex justify-between items-center absolute left-0 top-0 px-8">
+                                            <h3 class="text-xl text-bgray-900 dark:text-white font-bold">Notifications</h3>
+                                            <span>
+                                                <!-- Your icon SVG -->
+                                                <svg width="24" height="24" ...>...</svg>
+                                            </span>
+                                        </div>
+
+                                        <ul class="w-full h-[335px] overflow-y-scroll scroll-style-1">
+                                                                                        <li class="text-sm text-gray-500 text-center py-4">
+                                                No notifications available.
+                                            </li>
+                                                                                    </ul>
+                                        <!-- 🔊 Notification Sound -->
+                                        <ul id="notification-list" class="...">
+                                            <audio id="notif-sound" src="https://binano.co/assets/sounds/notification.mp3" preload="auto"></audio>
+                                        </ul>
+                                        <div class="w-full h-[75px] flex justify-between items-center absolute left-0 bottom-0 px-8">
+                                            <div>
+                                                <a href="https://binano.co/notifications/mark-read">
+                                                    <div class="flex space-x-2 items-center">
+                                                        <span>
+                                                            <svg width="22" height="12" ...>...</svg>
+                                                        </span>
+                                                        <span class="text-sm font-semibold text-success-300">
+                                                            Mark all as read
+                                                        </span>
+                                                    </div>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="message-popup-wrapper">
+                                <div onclick="messageAction()" id="mes-outside" class="w-full h-full fixed -left-[43px] top-0 hidden">
+                                </div>
+                                <div id="message-box" style="
+                                 filter: drop-shadow(12px 12px 40px rgba(0, 0, 0, 0.08));"
+                                    class="w-[400px] bg-white dark:bg-darkblack-600 absolute -left-[276px] top-[81px] rounded-lg hidden">
+                                    <div class="w-full max-w-3xl mx-auto bg-white dark:bg-darkblack-600 rounded-xl shadow-md overflow-hidden">
+                                        <!-- Header -->
+                                        <div class="flex items-center justify-between px-6 py-4 border-b border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-darkblack-500">
+                                            <h3 class="text-lg font-semibold text-bgray-900 dark:text-white">Messages</h3>
+                                            <button class="p-1 hover:bg-gray-200 dark:hover:bg-darkblack-400 rounded-full">
+                                                <svg width="24" height="24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                    <path
+                                                        d="M10.325 4.317C10.751 2.561 13.249 2.561 13.675 4.317C13.7389 4.5808 13.8642 4.82578 14.0407 5.032C14.2172 5.23822 14.4399 5.39985 14.6907 5.50375C14.9414 5.60764 15.2132 5.65085 15.4838 5.62987C15.7544 5.60889 16.0162 5.5243 16.248 5.383C17.791 4.443 19.558 6.209 18.618 7.753C18.4769 7.98466 18.3924 8.24634 18.3715 8.51677C18.3506 8.78721 18.3938 9.05877 18.4975 9.30938C18.6013 9.55999 18.7627 9.78258 18.9687 9.95905C19.1747 10.1355 19.4194 10.2609 19.683 10.325C21.439 10.751 21.439 13.249 19.683 13.675C19.4192 13.7389 19.1742 13.8642 18.968 14.0407C18.7618 14.2172 18.6001 14.4399 18.4963 14.6907C18.3924 14.9414 18.3491 15.2132 18.3701 15.4838C18.3911 15.7544 18.4757 16.0162 18.617 16.248C19.557 17.791 17.791 19.558 16.247 18.618C16.0153 18.4769 15.7537 18.3924 15.4832 18.3715C15.2128 18.3506 14.9412 18.3938 14.6906 18.4975C14.44 18.6013 14.2174 18.7627 14.0409 18.9687C13.8645 19.1747 13.7391 19.4194 13.675 19.683C13.249 21.439 10.751 21.439 10.325 19.683C10.2611 19.4192 10.1358 19.1742 9.95929 18.968C9.7828 18.7618 9.56011 18.6001 9.30935 18.4963C9.05859 18.3924 8.78683 18.3491 8.51621 18.3701C8.24559 18.3911 7.98375 18.4757 7.752 18.617C6.209 19.557 4.442 17.791 5.382 16.247C5.5231 16.0153 5.60755 15.7537 5.62848 15.4832C5.64942 15.2128 5.60624 14.9412 5.50247 14.6906C5.3987 14.44 5.23726 14.2174 5.03127 14.0409C4.82529 13.8645 4.58056 13.7391 4.317 13.675C2.561 13.249 2.561 10.751 4.317 10.325C4.5808 10.2611 4.82578 10.1358 5.032 9.95929C5.23822 9.7828 5.39985 9.56011 5.50375 9.30935C5.60764 9.05859 5.65085 8.78683 5.62987 8.51621C5.60889 8.24559 5.5243 7.98375 5.383 7.752C4.443 6.209 6.209 4.442 7.753 5.382C8.753 5.99 10.049 5.452 10.325 4.317Z"
+                                                        stroke="#A0AEC0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                    <path
+                                                        d="M12 15C13.6569 15 15 13.6569 15 12C15 10.3431 13.6569 9 12 9C10.3431 9 9 10.3431 9 12C9 13.6569 10.3431 15 12 15Z"
+                                                        stroke="#A0AEC0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                </svg>
+                                            </button>
+                                        </div>
+
+                                        <!-- Messages -->
+                                        <div class="max-h-[400px] overflow-y-auto p-6 space-y-4">
+                                                                                        <div class="flex justify-start">
+                                                <div class="p-3 rounded-lg bg-bgray-100 dark:bg-darkblack-500 max-w-[80%]">
+                                                    <p class="text-sm text-bgray-900 dark:text-white">Happy Friday</p>
+                                                </div>
+                                            </div>
+                                                                                    </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                            <!-- <div class="store-wrapper">
+                                <div id="store-outside" onclick="storeAction()" class="w-full h-full fixed -left-[43px] top-0 hidden">
+                                </div>
+                                <div id="store-box" style="
+                                     filter: drop-shadow(12px 12px 40px rgba(0, 0, 0, 0.08)); "
+                                    class="w-[330px] overflow-hidden bg-white dark:bg-darkblack-600 absolute -left-[134px] top-[81px] rounded-lg hidden">
+                                    <div class="w-full p-6 relative">
+                                        <div class="bonus-box-wrapper overflow-hidden w-full pb-[33px]">
+                                            <div class="bonus-box w-full flex justify-center relative">
+                                                <div style="width: calc(100% - 20px)"
+                                                    class="absolute left-[10px] top-[5px] h-[200px] bg-success-200 rounded-lg"></div>
+                                                <div class="w-full p-5 bg-success-300 rounded-lg relative">
+                                                    <h3 class="text-[28px] text-white font-bold text-center">
+                                                        60% Bonus
+                                                    </h3>
+                                                    <p class="text-lg font-semibold text-success-100 leading-[24px] text-center px-5 mb-3">
+                                                        Create an Account and Get Bonus
+                                                    </p>
+                                                    <div class="flex justify-center">
+                                                        <a href="#">
+                                                            <div
+                                                                class="w-[166px] h-[56px] flex justify-center items-center rounded-lg bg-warning-300 hover:bg-warning-200 transition duration-300 ease-in-out">
+                                                                <span class="text-bgray-900 text-sm font-bold">Discover More</span>
+                                                            </div>
+                                                        </a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="progess-bar flex justify-center mb-[13px]">
+                                            <div class="bonus-per relative">
+                                                <div class="bonus-outer">
+                                                    <div class="bonus-inner">
+                                                        <div class="number">
+                                                            <span class="text-sm font-medium text-bgray-900">25%</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="80px" height="80px">
+                                                    <circle style="
+                                stroke-dashoffset: calc(215 - 215 * (25 / 100));
+                              " cx="40" cy="40" r="35" stroke-linecap="round" />
+                                                </svg>
+                                            </div>
+                                        </div>
+                                        <p class="text-sm font-semibold text-success-300 text-center mb-2.5">
+                                            Discover more
+                                        </p>
+                                        <div class="flex justify-center">
+                                            <img src="https://binano.co/assets/admin/assets/images/avatar/members.png" alt="members" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div> -->
+                            <div class="profile-wrapper">
+                                <div onclick="profileAction()" class="profile-outside w-full h-full fixed -left-[43px] top-0 hidden">
+                                </div>
+                                <div style="
+                      filter: drop-shadow(12px 12px 40px rgba(0, 0, 0, 0.08));
+                    "
+                                    class="profile-box w-[300px] overflow-hidden bg-white dark:bg-darkblack-600 absolute right-0 top-[81px] rounded-lg hidden">
+                                    <div class="w-full px-3 py-2 relative">
+                                        <div>
+                                            <ul>
+                                                <li class="w-full">
+                                                    <a href="https://binano.co/settings/index">
+                                                        <div
+                                                            class="flex space-x-[18px] items-center p-[14px] hover:bg-bgray-100 hover:dark:bg-darkblack-500  rounded-lg text-bgray-600 hover:text-bgray-900">
+                                                            <div class="w-[20px]">
+                                                                <span>
+                                                                    <svg class="stroke-bgray-900 dark:stroke-bgray-50" width="24" height="24"
+                                                                        viewBox="0 0 24 24" fill="#E8B312" xmlns="http://www.w3.org/2000/svg">
+                                                                        <path
+                                                                            d="M12.1197 12.7805C12.0497 12.7705 11.9597 12.7705 11.8797 12.7805C10.1197 12.7205 8.71973 11.2805 8.71973 9.51047C8.71973 7.70047 10.1797 6.23047 11.9997 6.23047C13.8097 6.23047 15.2797 7.70047 15.2797 9.51047C15.2697 11.2805 13.8797 12.7205 12.1197 12.7805Z"
+                                                                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                                        <path
+                                                                            d="M18.7398 19.3796C16.9598 21.0096 14.5998 21.9996 11.9998 21.9996C9.39977 21.9996 7.03977 21.0096 5.25977 19.3796C5.35977 18.4396 5.95977 17.5196 7.02977 16.7996C9.76977 14.9796 14.2498 14.9796 16.9698 16.7996C18.0398 17.5196 18.6398 18.4396 18.7398 19.3796Z"
+                                                                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                                        <path
+                                                                            d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z"
+                                                                            stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                                                    </svg>
+                                                                </span>
+                                                            </div>
+                                                            <div class="flex-1">
+                                                                <span class="text-sm font-semibold text-bgray-900 dark:text-white" style="color: #E8B312;">My Profile</span>
+                                                            </div>
+                                                        </div>
+                                                    </a>
+                                                </li>
+                                                <li class="w-full">
+                                                    <a href="#">
+                                                        <div
+                                                            class="flex space-x-[18px] items-center p-[14px] hover:bg-bgray-100 dark:hover:bg-darkblack-500 rounded-lg dark:text-bgray-300 text-bgray-600 hover:text-bgray-900">
+                                                            <div class="w-[20px]">
+                                                                <span>
+                                                                    <svg class="stroke-bgray-900 dark:stroke-gray-300" width="24" height="24"
+                                                                        viewBox="0 0 24 24" fill="#ffbf00ff" xmlns="http://www.w3.org/2000/svg">
+                                                                        <path
+                                                                            d="M2 12V7C2 4.79086 3.79086 3 6 3H18C20.2091 3 22 4.79086 22 7V17C22 19.2091 20.2091 21 18 21H8M6 8L9.7812 10.5208C11.1248 11.4165 12.8752 11.4165 14.2188 10.5208L18 8M2 15H8M2 18H8"
+                                                                            stroke-width="1.5" stroke-linecap="round" />
+                                                                    </svg>
+                                                                </span>
+                                                            </div>
+                                                                                                                        <div class="flex flex-col gap-1">
+                                                                <!-- First line: Referral code + copy button -->
+                                                                <div class="flex items-center gap-2">
+                                                                    <span class="text-sm text-bgray-600 dark:text-bgray-300" style="color: #E8B312;">
+                                                                        Your referral code:
+                                                                        <strong id="referralCode">FSTAHGBZBI</strong>
+                                                                    </span>
+                                                                    <button onclick="copyReferralCode()" class="text-blue-500 hover:text-blue-700 text-sm" title="Copy code" style="color: #E8B312;">
+                                                                        📋
+                                                                    </button>
+                                                                </div>
+
+                                                                <!-- Copied message -->
+                                                                <span id="copyMessage" class="text-green-500 text-xs hidden">Copied!</span>
+
+                                                                <!-- Second line: Referrals count -->
+                                                                <span class="text-sm text-bgray-600 dark:text-bgray-300" style="color: #E8B312;">
+                                                                    You've referred <strong>0</strong> users.
+                                                                </span>
+                                                            </div>
+                                                            
+                                                        </div>
+                                                    </a>
+                                                </li>
+                                                <li class="w-full">
+                                                    <a href="#">
+                                                        <div class="flex space-x-[18px] items-center p-[14px] rounded-lg text-success-300">
+                                                            <div class="w-[20px]">
+                                                                <span>
+                                                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="#E8B312"
+                                                                        xmlns="http://www.w3.org/2000/svg">
+                                                                        <path
+                                                                            d="M15 10L13.7071 11.2929C13.3166 11.6834 13.3166 12.3166 13.7071 12.7071L15 14M14 12L22 12M6 20C3.79086 20 2 18.2091 2 16V8C2 5.79086 3.79086 4 6 4M6 20C8.20914 20 10 18.2091 10 16V8C10 5.79086 8.20914 4 6 4M6 20H14C16.2091 20 18 18.2091 18 16M6 4H14C16.2091 4 18 5.79086 18 8"
+                                                                            stroke="#E8B312" stroke-width="1.5" stroke-linecap="round" />
+                                                                    </svg>
+                                                                </span>
+                                                            </div>
+                                                            <form action="https://binano.co/logout" method="POST" id="logout-form">
+                                                                <input type="hidden" name="_token" value="eqWqG7UshDLAg6Pfv7r9rKXtMkR62So5GnjxevWD" autocomplete="off">                                                                <a href="https://binano.co/logout" class=""
+                                                                    onclick="event.preventDefault();
+                                                        document.getElementById('logout-form')
+                                                        .submit();">
+                                                                    <span class="text-sm font-semibold" style="color: #E8B312;">Log Out</span>
+                                                                </a>
+                                                            </form>
+                                                        </div>
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                        <div class="w-full h-[1px] my-[14px] bg-bgray-300"></div>
+                                        <div>
+                                            <ul>
+                                                <li class="w-full">
+                                                    <a href="https://binano.co/settings/index">
+                                                        <div
+                                                            class="p-[14px] hover:bg-bgray-100 dark:hover:bg-darkblack-500 rounded-lg text-bgray-600 dark:text-bgray-50 hover:text-bgray-900">
+                                                            <span class="text-sm font-semibold" style="color: #E8B312;">Settings</span>
+                                                        </div>
+                                                    </a>
+                                                </li>
+                                                
+                                                <!-- <li class="w-full">
+                                                    <a href="#">
+                                                        <div
+                                                            class="p-[14px] hover:bg-bgray-100 dark:hover:bg-darkblack-500 rounded-lg text-bgray-600 dark:text-bgray-50 hover:text-bgray-900">
+                                                            <span class="text-sm font-semibold">Users</span>
+                                                        </div>
+                                                    </a>
+                                                </li> -->
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </header>
+                <header class="md:hidden block mobile-wrapper w-full fixed z-20">
+                    <div class="w-full h-[80px] bg-white dark:bg-darkblack-600 flex justify-between items-center">
+                        <div class="w-full h-full flex items-center space-x-5">
+                            <button type="button" class="drawer-btn transform rotate-180">
+                                <span>
+                                    <svg class="stroke-bgray-900 dark:stroke-gray-300" width="24" height="24"
+                                        viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M3 6H21" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                        <path d="M3 12H21" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                        <path d="M3 18H21" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+
+                                </span>
+                            </button>
+                            <style>
+                                /* .dark:hidden{
+                                    max-width: 90%;
+                                } */
+                            </style>
+                            <div>
+                                <a href="../../#">
+                                    <img src="https://binano.co/assets/admin/assets/images/logo/logo-color.svg" class="block dark:hidden " alt="logo" style="max-width:80%;" />
+                                    <img src="https://binano.co/assets/admin/assets/images/logo/logo-white.svg" class="hidden dark:block " alt="logo" style="max-width:80%;" />
+                                </a>
+                            </div>
+                        </div>
+                        <div class="mr-2">
+                            <div onclick="profileAction()" class="flex lg:space-x-3 space-x-0 cursor-pointer">
+                                <div class="w-[52px] h-[52px] rounded-xl border border-bgray-300 overflow-hidden">
+                                    <img class="object-cover" src="https://binano.co/assets/admin/assets/images/avatar/profile-52x52.png" alt="avater" />
+                                </div>
+                                <div class="2xl:block hidden">
+                                    <div class="flex space-x-2.5 items-center">
+                                        <h3 class="text-base text-bgray-900 font-bold leading-[28px]">
+                                            test
+                                        </h3>
+                                        <span>
+                                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M7 10L12 14L17 10" stroke="#28303F" stroke-width="2" stroke-linecap="round"
+                                                    stroke-linejoin="round" />
+                                            </svg>
+                                        </span>
+                                    </div>
+                                    <p class="text-sm font-medium leading-[20px] text-bgray-600">
+                                        test
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="profile-wrapper">
+                                <div onclick="profileAction()" class="profile-outside w-full h-full fixed -left-[43px] top-0 hidden">
+                                </div>
+                                <div style="
+                      filter: drop-shadow(12px 12px 40px rgba(0, 0, 0, 0.08));
+                    "
+                                    class="profile-box w-[300px] overflow-hidden bg-white absolute right-0 top-[81px] rounded-lg hidden">
+                                    <div class="w-full px-3 py-2 relative">
+                                        <div>
+                                            <ul>
+                                                <li class="w-full">
+                                                    <a href="https://binano.co/settings/index">
+                                                        <div
+                                                            class="flex space-x-[18px] items-center p-[14px] hover:bg-bgray-100 rounded-lg text-bgray-600 hover:text-bgray-900">
+                                                            <div class="w-[20px]">
+                                                                <span>
+                                                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                                                        xmlns="http://www.w3.org/2000/svg">
+                                                                        <path
+                                                                            d="M12.1197 12.7805C12.0497 12.7705 11.9597 12.7705 11.8797 12.7805C10.1197 12.7205 8.71973 11.2805 8.71973 9.51047C8.71973 7.70047 10.1797 6.23047 11.9997 6.23047C13.8097 6.23047 15.2797 7.70047 15.2797 9.51047C15.2697 11.2805 13.8797 12.7205 12.1197 12.7805Z"
+                                                                            stroke="#111827" stroke-width="1.5" stroke-linecap="round"
+                                                                            stroke-linejoin="round" />
+                                                                        <path
+                                                                            d="M18.7398 19.3796C16.9598 21.0096 14.5998 21.9996 11.9998 21.9996C9.39977 21.9996 7.03977 21.0096 5.25977 19.3796C5.35977 18.4396 5.95977 17.5196 7.02977 16.7996C9.76977 14.9796 14.2498 14.9796 16.9698 16.7996C18.0398 17.5196 18.6398 18.4396 18.7398 19.3796Z"
+                                                                            stroke="#111827" stroke-width="1.5" stroke-linecap="round"
+                                                                            stroke-linejoin="round" />
+                                                                        <path
+                                                                            d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z"
+                                                                            stroke="#111827" stroke-width="1.5" stroke-linecap="round"
+                                                                            stroke-linejoin="round" />
+                                                                    </svg>
+                                                                </span>
+                                                            </div>
+                                                            <div class="flex-1">
+                                                                <span class="text-sm font-semibold">My Profile</span>
+                                                            </div>
+                                                        </div>
+                                                    </a>
+                                                </li>
+                                                <li class="w-full">
+                                                    <a href="#">
+                                                        <div
+                                                            class="flex space-x-[18px] items-center p-[14px] hover:bg-bgray-100 rounded-lg text-bgray-600 hover:text-bgray-900">
+                                                            <div class="w-[20px]">
+                                                                <span>
+                                                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                                                        xmlns="http://www.w3.org/2000/svg">
+                                                                        <path
+                                                                            d="M2 12V7C2 4.79086 3.79086 3 6 3H18C20.2091 3 22 4.79086 22 7V17C22 19.2091 20.2091 21 18 21H8M6 8L9.7812 10.5208C11.1248 11.4165 12.8752 11.4165 14.2188 10.5208L18 8M2 15H8M2 18H8"
+                                                                            stroke="#2A313C" stroke-width="1.5" stroke-linecap="round" />
+                                                                    </svg>
+                                                                </span>
+                                                            </div>
+                                                            <div class="flex-1">
+                                                                <span class="text-sm font-semibold">Inbox</span>
+                                                            </div>
+                                                        </div>
+                                                    </a>
+                                                </li>
+                                                <li class="w-full">
+                                                    <a href="#">
+                                                        <div class="flex space-x-[18px] items-center p-[14px] rounded-lg text-success-300">
+                                                            <div class="w-[20px]">
+                                                                <span>
+                                                                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                                                        xmlns="http://www.w3.org/2000/svg">
+                                                                        <path
+                                                                            d="M15 10L13.7071 11.2929C13.3166 11.6834 13.3166 12.3166 13.7071 12.7071L15 14M14 12L22 12M6 20C3.79086 20 2 18.2091 2 16V8C2 5.79086 3.79086 4 6 4M6 20C8.20914 20 10 18.2091 10 16V8C10 5.79086 8.20914 4 6 4M6 20H14C16.2091 20 18 18.2091 18 16M6 4H14C16.2091 4 18 5.79086 18 8"
+                                                                            stroke="#22C55E" stroke-width="1.5" stroke-linecap="round" />
+                                                                    </svg>
+                                                                </span>
+                                                            </div>
+                                                            <div class="flex-1">
+                                                                <form action="https://binano.co/logout" method="POST" id="logout-form">
+                                                                    <input type="hidden" name="_token" value="eqWqG7UshDLAg6Pfv7r9rKXtMkR62So5GnjxevWD" autocomplete="off">                                                                    <a href="https://binano.co/logout" class=""
+                                                                        onclick="event.preventDefault();
+                                                        document.getElementById('logout-form')
+                                                        .submit();">
+                                                                        <span class="text-sm font-semibold">Log Out</span>
+                                                                    </a>
+                                                                </form>
+
+                                                            </div>
+                                                        </div>
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                        <div class="w-full h-[1px] my-[14px] bg-bgray-300"></div>
+                                        <div>
+                                            <ul>
+                                                <li class="w-full">
+                                                    <a href="https://binano.co/settings/index">
+                                                        <div class="p-[14px] hover:bg-bgray-100 rounded-lg text-bgray-600 hover:text-bgray-900">
+                                                            <span class="text-sm font-semibold">Settings</span>
+                                                        </div>
+                                                    </a>
+                                                </li>
+                                                <li class="w-full">
+                                                    <a href="#">
+                                                        <div class="p-[14px] hover:bg-bgray-100 rounded-lg text-bgray-600 hover:text-bgray-900">
+                                                            <span class="text-sm font-semibold">Users</span>
+                                                        </div>
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </header>
+            </div>
+            
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+<script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+
+<style>
+    /* === Team ROI card cosmetics (non-breaking) === */
+    .roi-icon-wrap {
+        width: 32px;
+        height: 32px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 999px;
+        background: radial-gradient(60% 60% at 50% 40%, #FFD700 0%, #b88400 55%, #3b2a00 100%);
+        box-shadow: 0 0 16px rgba(253, 187, 45, .45), inset 0 0 8px rgba(0, 0, 0, .4);
+        border: 1px solid rgba(253, 187, 45, .6);
+        margin-right: .6rem
+    }
+
+    .roi-icon-wrap svg {
+        width: 18px;
+        height: 18px;
+        color: #121212
+    }
+
+    .dashboard-card .card-title {
+        color: #FFD700;
+        font-weight: 700;
+        margin-left: .1rem
+    }
+
+    .dashboard-card .card-value svg {
+        width: 28px;
+        height: 28px;
+        margin-right: .5rem;
+        color: #FFD700;
+        opacity: .95
+    }
+
+    .dashboard-card .card-value span {
+        letter-spacing: .2px;
+        text-shadow: 0 0 10px rgba(253, 187, 45, .35)
+    }
+
+    .view-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: .5rem;
+        padding: .52rem .9rem;
+        border-radius: 999px;
+        font-weight: 700;
+        font-size: .875rem;
+        background: linear-gradient(135deg, #fdbb2d 0%, #ffe17a 100%);
+        color: #121212 !important;
+        border: 1px solid rgba(253, 187, 45, .7);
+        box-shadow: 0 6px 16px rgba(253, 187, 45, .28), inset 0 0 8px rgba(255, 255, 255, .25);
+        transition: transform .15s ease, box-shadow .2s ease, filter .2s ease;
+        text-decoration: none
+    }
+
+    .view-btn:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 10px 22px rgba(253, 187, 45, .38), inset 0 0 10px rgba(255, 255, 255, .35);
+        filter: saturate(1.05)
+    }
+
+    .view-btn svg {
+        width: 16px;
+        height: 16px
+    }
+
+    .custom-modal {
+        position: fixed;
+        inset: 0;
+        background-color: rgba(0, 0, 0, .9);
+        backdrop-filter: blur(4px);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999
+    }
+
+    .custom-modal-content {
+        position: relative;
+        max-width: 90vw;
+        max-height: 90vh;
+        box-shadow: 0 0 30px rgba(255, 255, 255, .1);
+        border-radius: 12px;
+        overflow: hidden
+    }
+
+    .custom-img {
+        width: auto;
+        height: auto;
+        max-width: 100%;
+        max-height: 90vh;
+        display: block
+    }
+
+    .custom-close {
+        position: absolute;
+        top: 10px;
+        right: 12px;
+        font-size: 28px;
+        color: #fff;
+        cursor: pointer;
+        background: rgba(0, 0, 0, .4);
+        border-radius: 50%;
+        padding: 5px 10px;
+        transition: background .2s ease
+    }
+
+    .custom-close:hover {
+        background: rgba(255, 255, 255, .2)
+    }
+
+    .dashboard-card {
+        background: linear-gradient(135deg, rgba(255, 215, 0, .1) 0%, rgba(0, 0, 0, .85) 100%);
+        border: 1px solid #FFD700;
+        border-radius: 12px;
+        padding: 20px;
+        transition: all .3s ease;
+        position: relative;
+        overflow: hidden
+    }
+
+    .dashboard-card::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(135deg, rgba(255, 215, 0, .05), transparent);
+        pointer-events: none
+    }
+
+    .dashboard-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(255, 215, 0, .3);
+        border-color: #FFA500
+    }
+
+    .card-icon {
+        width: 24px;
+        height: 24px;
+        color: #FFD700;
+        filter: drop-shadow(0 0 4px rgba(255, 215, 0, .3));
+        transition: all .3s ease
+    }
+
+    .card-title {
+        color: #FFD700;
+        font-size: 14px;
+        font-weight: 600;
+        margin-left: 8px
+    }
+
+    .card-value {
+        color: #FFF;
+        font-size: 28px;
+        font-weight: 700;
+        margin-top: 12px;
+        display: flex;
+        align-items: center;
+        gap: 8px
+    }
+
+    .card-subtitle {
+        color: #B8860B;
+        font-size: 12px;
+        margin-top: 4px
+    }
+
+    .progress-bar {
+        background: rgba(255, 215, 0, .2);
+        border-radius: 6px;
+        height: 4px;
+        overflow: hidden
+    }
+
+    .progress-fill {
+        background: linear-gradient(90deg, #FFD700, #FFA500);
+        height: 100%;
+        border-radius: 6px;
+        transition: width .3s ease
+    }
+
+    .badge {
+        background: linear-gradient(135deg, #32CD32, #228B22);
+        color: #fff;
+        font-size: 10px;
+        font-weight: 600;
+        padding: 4px 8px;
+        border-radius: 12px;
+        text-transform: uppercase
+    }
+
+    .main-bg {
+        min-height: 100vh
+    }
+
+    #countdown-timer {
+        animation: pulse 2s infinite;
+        font-family: 'Courier New', monospace;
+        font-weight: bold;
+        text-shadow: 0 0 10px rgba(255, 215, 0, .5)
+    }
+
+    @keyframes pulse {
+
+        0%,
+        100% {
+            opacity: 1
+        }
+
+        50% {
+            opacity: .7
+        }
+    }
+
+    .timer-container {
+        background: rgba(255, 215, 0, .1);
+        border: 1px solid rgba(255, 215, 0, .3);
+        border-radius: 8px;
+        padding: 8px;
+        backdrop-filter: blur(10px)
+    }
+
+    .total-profit-card {
+        background: linear-gradient(135deg, rgba(34, 197, 94, .1) 0%, rgba(0, 0, 0, .85) 100%);
+        border: 1px solid #FFD700
+    }
+
+    .total-profit-card:hover {
+        box-shadow: 0 8px 25px rgba(34, 197, 94, .3);
+        border-color: #FFD700
+    }
+
+    .total-profit-card .card-icon {
+        color: #FFD700;
+        filter: drop-shadow(0 0 4px rgba(34, 197, 94, .3))
+    }
+
+    .total-profit-card .card-title {
+        color: #FFD700
+    }
+
+    .plan-carousel {
+        display: flex;
+        gap: 10px;
+        overflow-x: auto;
+        padding: 8px 6px;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        border: 1px solid rgba(255, 215, 0, .25);
+        border-radius: 10px;
+        background: rgba(255, 215, 0, .06)
+    }
+
+    .plan-chip {
+        scroll-snap-align: start;
+        white-space: nowrap;
+        padding: 8px 12px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: .3px;
+        border: 1px solid rgba(253, 187, 45, .4);
+        background: linear-gradient(135deg, rgba(253, 187, 45, .15), rgba(0, 0, 0, .4));
+        color: #fff;
+        transition: transform .15s ease, box-shadow .15s ease, background .2s;
+        cursor: pointer
+    }
+
+    .plan-chip:hover {
+        transform: translateY(-1px)
+    }
+
+    .plan-chip.active {
+        background: linear-gradient(135deg, #FFD700, #FFA500);
+        color: #000;
+        box-shadow: 0 0 12px rgba(255, 215, 0, .45);
+        border-color: transparent
+    }
+    
+    .plan-chip.purchased {
+        background: linear-gradient(135deg, #FFD700, #FFA500);
+        color: #000;
+        box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+        border: 2px solid #FFD700;
+        position: relative;
+    }
+    
+    .plan-chip.purchased::after {
+        content: '✓';
+        position: absolute;
+        top: -5px;
+        right: -5px;
+        background: #22c55e;
+        color: white;
+        border-radius: 50%;
+        width: 16px;
+        height: 16px;
+        font-size: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        box-shadow: 0 0 8px rgba(34, 197, 94, 0.4);
+    }
+    
+    .plan-chip.purchased.active {
+        background: linear-gradient(135deg, #FFA500, #FFD700);
+        box-shadow: 0 0 25px rgba(255, 215, 0, 0.5);
+        transform: scale(1.08);
+    }
+</style>
+
+<main class="main-bg w-full xl:px-12 px-6 pb-6 xl:pb-12 sm:pt-[156px] pt-[100px]">
+    
+    
+    <!-- Popup Modal -->
+    <div id="cashbackModal" class="custom-modal" style="display:none">
+        <div class="custom-modal-content">
+            <span class="custom-close" onclick="document.getElementById('cashbackModal').style.display='none'">&times;</span>
+            <img src="https://binano.co/assets/admin/assets/images/popup/accountdashboard.png" alt="Cashback Offer" class="custom-img">
+        </div>
+    </div>
+
+    <div class="2xl:flex 2xl:space-x-[48px]">
+        <section class="2xl:flex-1 2xl:mb-0 mb-6">
+            <div class="grid lg:grid-cols-4 xl:grid-cols-4 2xl:grid-cols-4 grid-cols-1 gap-6 mb-8">
+
+                
+                <div class="dashboard-card">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center">
+                            <svg class="card-icon" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M10 2L13 9h7l-5.5 4 2 7-6.5-5-6.5 5 2-7L1 9h7l3-7z" />
+                            </svg>
+                            <span class="card-title">Sign Up Reward</span>
+                        </div>
+                    </div>
+                    <div class="card-value">
+                        <img src="https://binano.co/assets/admin/assets/images/icons/shiba-inu-shib-logo.png" class="w-8 h-8" alt="SHIBA">
+                        790,000
+                    </div>
+                    <div class="card-subtitle">
+                         ✨ Full reward available                     </div>
+                </div>
+
+                
+                <div class="dashboard-card">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center">
+                            <svg class="card-icon" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M4 4a2 2 0 00-2 2v4a2 2 0 002 2V6h10a2 2 0 00-2-2H4zm2 6a2 2 0 012-2h8a2 2 0 012 2v4a2 2 0 01-2 2H8a2 2 0 01-2-2v-4zm6 4a2 2 0 100-4 2 2 0 000 4z" />
+                            </svg>
+                            <span class="card-title">Commission</span>
+                        </div>
+                    </div>
+
+                    <div class="card-value">
+                        <img src="https://binano.co/assets/admin/assets/images/icons/shibaicon.png" class="w-8 h-8" alt="SHIBA">
+                        0.00
+                    </div>
+
+                    <div class="mt-3" style="text-align: center;">
+                        <a href="https://binano.co/user/dashboard-bonus"
+                            class="inline-block mt-3 px-4 py-2 text-sm font-semibold rounded-lg"
+                            style="background-color:#FFD700;color:#000;transition:.3s;">
+                            View details
+                        </a>
+                    </div>
+                </div>
+
+
+                
+                <div class="dashboard-card">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center">
+                            <svg class="card-icon" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                            </svg>
+                            <span class="card-title">Activation Reward</span>
+                        </div>
+                                            </div>
+                    <div class="space-y-2">
+                        <div class="flex justify-between text-sm"><span style="color:#B8860B;">Available:</span><span class="text-white font-semibold">0.00</span></div>
+                        <div class="flex justify-between text-sm"><span style="color:#B8860B;">Total Withdrawn:</span><span class="text-white">0.00</span></div>
+                    </div>
+                    <div class="card-subtitle mt-3"> ⚠️ Account not activated </div>
+                </div>
+
+                
+                <div class="dashboard-card">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center">
+                            <span style="font-size:20px">🐕</span>
+                            <span class="card-title ml-2">Shiba Inu</span>
+                        </div>
+                                            </div>
+
+                    
+                    <div class="card-value">
+                        <img src="https://binano.co/assets/admin/assets/images/icons/shibadog.png" class="w-8 h-8" alt="SHIBA">
+                        0
+                    </div>
+                    
+                    <div class="card-subtitle mt-1">Entitled: 0 tokens</div>
+
+                    <div class="mt-3">
+                        <div class="flex justify-between text-xs mb-2" style="color:#B8860B;">
+                            <span>Progress</span>
+                            <span>
+                                 0/7                             </span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill"
+                                style="width: 0%;">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-subtitle mt-2">
+                         7 more for 100K                     </div>
+                </div>
+
+                
+                <div class="dashboard-card">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center">
+                            <svg class="card-icon" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2L13.09 8.26L20 9L13.09 9.74L12 16L10.91 9.74L4 9L10.91 8.26L12 2Z" />
+                                <circle cx="12" cy="12" r="1.5" fill="currentColor" />
+                                <path d="M8.5 7.5C8.5 8.33 7.83 9 7 9S5.5 8.33 5.5 7.5 6.17 6 7 6 8.5 6.67 8.5 7.5ZM18.5 16.5C18.5 17.33 17.83 18 17 18S15.5 17.33 15.5 16.5 16.17 15 17 15 18.5 15.67 18.5 16.5Z" />
+                            </svg>
+                            <span class="card-title">Today's Profit — Starter Plan</span>
+                        </div>
+
+                        
+                        <div class="text-xs" style="color:#B8860B;">
+                            Mode: <span style="color:#FFD700;font-weight:600;">SPOT</span>
+                        </div>
+                    </div>
+
+                    
+                    <div class="card-value" style="color: #FFFFFF;">
+                        $0.00
+                    </div>
+                    <div class="card-subtitle">
+                         Not claimed yet for Oct 31, 2025                     </div>
+
+                                        <form action="https://binano.co/profits/claim" method="POST" class="mt-4" onsubmit="return lockClaimBtn(this)">
+                        <input type="hidden" name="_token" value="eqWqG7UshDLAg6Pfv7r9rKXtMkR62So5GnjxevWD" autocomplete="off">                        <button id="claimBtn" type="submit"
+                            class="w-full py-3 rounded-lg font-semibold transition-all bg-gray-600 text-white cursor-not-allowed"
+                            disabled>
+                             No Active Plan
+                                                    </button>
+                    </form>
+
+
+                </div>
+                
+                <div class="dashboard-card">
+                    <!-- Header: sirf icon + title -->
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center min-w-0">
+                            <svg class="card-icon" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2L13.09 8.26L20 9L13.09 9.74L12 16L10.91 9.74L4 9L10.91 8.26L12 2Z" />
+                                <circle cx="12" cy="12" r="1.5" fill="currentColor" />
+                                <path d="M8.5 7.5C8.5 8.33 7.83 9 7 9S5.5 8.33 5.5 7.5 6.17 6 7 6 8.5 6.67 8.5 7.5ZM18.5 16.5C18.5 17.33 17.83 18 17 18S15.5 17.33 15.5 16.5 16.17 15 17 15 18.5 15.67 18.5 16.5Z" />
+                            </svg>
+                            <span class="card-title">Profit</span>
+                        </div>
+                    </div>
+
+                    <!-- Chips: header se bahar, full width - Only show purchased plans -->
+                    <div class="plan-carousel mt-2 mb-4 w-full">
+                                                
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        
+                        <!-- Flexi Plan Amounts - Only show purchased ones -->
+                                                
+                                                <div class="text-center py-4">
+                            <p class="text-white text-sm">No active plans found. <a href="https://binano.co/plans" class="text-white hover:text-yellow-300">Purchase a plan</a> to start earning.</p>
+                        </div>
+                                            </div>
+
+                    <!-- Countdown: chips ke neeche, full width -->
+                                        <div class="timer-container w-full mt-2">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd" />
+                                </svg>
+                                <span class="text-xs text-white font-medium">Next Claim:</span>
+                            </div>
+                            <div id="countdown-timer"
+                                class="text-sm font-mono text-white bg-yellow-400 bg-opacity-20 px-3 py-1 rounded-lg">
+                                00:00
+                            </div>
+                        </div>
+                    </div>
+                                    </div>
+
+                
+                <div class="dashboard-card total-profit-card" style="background: linear-gradient(135deg, rgba(255, 215, 0, .1) 0%, rgba(0, 0, 0, .85) 100%);">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center">
+                            <svg class="card-icon" fill="#FFD700" viewBox="0 0 24 24">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
+                            </svg>
+                            <span class="card-title ml-2" style="color:#FFD700;font-weight:600;">Profit Wallet</span>
+                        </div>
+                        <div class="text-xs" style="color:#FFD700;font-weight:600;">OVERVIEW</div>
+                    </div>
+
+                    <div class="card-value flex items-center" style="color:#FFD700; font-size: 1.5rem; font-weight: bold;">
+                        <svg class="w-8 h-8 mr-2" fill="#FFD700" viewBox="0 0 20 20">
+                            <path d="M4 4a2 2 0 00-2 2v4a2 2 0 002 2V6h10a2 2 0 00-2-2H4zm2 6a2 2 0 012-2h8a2 2 0 012 2v4a2 2 0 01-2 2H8a2 2 0 01-2-2v-4zm6 4a2 2 0 100-4 2 2 0 000 4z" />
+                        </svg>
+                        $0.00
+                    </div>
+                    <div class="card-subtitle" style="color:#FFD700;opacity:0.8; margin:6px 0 16px 0;">
+                        All-time profit earnings <br>
+                        Withdrawn: $0.00 <br>
+                        Available: $0.00
+                    </div>
+
+                    <div class="mt-4 flex items-center gap-2">
+                        <a href="https://binano.co/profits"
+                            class="inline-block px-4 py-2 text-sm font-semibold rounded-lg"
+                            style="background-color:#FFD700;color:#000;transition:.3s;">
+                            View details
+                        </a>
+                    </div>
+                </div>
+
+                
+                
+                    <div class="dashboard-card total-profit-card"
+                    style="background: linear-gradient(135deg, rgba(255,215,0,.1) 0%, rgba(0,0,0,.85) 100%);">
+                    <div class="grid grid-cols-1 gap-3">
+                        
+                        <div class="stat-card"
+                            style="background: linear-gradient(135deg, rgba(255,193,7,.15) 0%, rgba(255,193,7,.05) 100%);
+                    border:1px solid rgba(255,193,7,.3); border-radius:12px; padding:12px 16px;">
+                            <div class="text-xs" style="color:rgba(255,255,255,.75);">Available to withdraw</div>
+                            <div class="stat-value" style="font-size:20px; font-weight:700; color:#FFD700;">
+                                $0.00
+                            </div>
+                        </div>
+
+                        
+                        <div class="stat-card"
+                            style="background: linear-gradient(135deg, rgba(255,193,7,.15) 0%, rgba(255,193,7,.05) 100%);
+                                 border:1px solid rgba(255,193,7,.3); border-radius:12px; padding:12px 16px;">
+                            <div class="text-xs" style="color:rgba(255,255,255,.75);">Profit withdrawal status</div>
+
+                                                        <div class="text-sm" style="color:#22c55e;font-weight:700;">
+                                Available (min $10)
+                            </div>
+                            <div class="text-xs mt-1" style="color:rgba(255,255,255,.65);">
+                                Limit: once every 7 days.
+                            </div>
+                                                    </div>
+
+
+                    </div>
+
+                    
+                    <div class="mt-4 flex items-center gap-2">
+                        <a href="https://binano.co/user/withdrawal?tab=profit"
+                            class="inline-block px-4 py-2 text-sm font-semibold rounded-lg
+           "
+                            style="background:linear-gradient(90deg,#22c55e,#16a34a);color:#fff;transition:.3s;">
+                            Withdraw Profit
+                        </a>
+                    </div>
+            </div>
+
+
+            
+            
+            <div class="dashboard-card">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center">
+                        <svg class="card-icon" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M4 4a2 2 0 00-2 2v4a2 2 0 002 2V6h10a2 2 0 00-2-2H4zm2 6a2 2 0 012-2h8a2 2 0 012 2v4a2 2 0 01-2 2H8a2 2 0 01-2-2v-4zm6 4a2 2 0 100-4 2 2 0 000 4z" />
+                        </svg>
+                        <span class="card-title">2 USDT Reward</span>
+                    </div>
+                    <div class="text-xs" style="color:#B8860B;">
+                        <span style="color:#FFD700;font-weight:600;">LOCKED</span>
+                    </div>
+                </div>
+
+                <div class="card-value">
+                    <span style="font-size:1.6rem;font-weight:800;color:#80FF00;">
+                        $0.00
+                    </span>
+                </div>
+
+                <div class="card-subtitle text-white/70 mt-1">
+                                        
+                    <span class="text-white/60">Progress: 0/5 active directs needed</span>
+                    <div class="w-full h-2 mt-2 rounded-full" style="background:rgba(253,187,45,.15);">
+                        <div class="h-2 rounded-full"
+                            style="width:0%;background:#FDBB2D;box-shadow:0 0 10px rgba(253,187,45,.6);">
+                        </div>
+                    </div>
+                                                        </div>
+
+                            </div>
+
+
+            
+            <dialog id="two-claim-modal" class="rounded-xl p-0 w-full max-w-md" style="background:#121212;border:1px solid rgba(253,187,45,.25);">
+                <form method="POST" action="https://binano.co/user/two-usdt/claim" class="p-5 space-y-4">
+                    <input type="hidden" name="_token" value="eqWqG7UshDLAg6Pfv7r9rKXtMkR62So5GnjxevWD" autocomplete="off">                    <div class="text-xl font-extrabold" style="color:#FFD700">
+                        Claim 2 USDT <br><span>⚠ Valid BEP-20 wallet use karein ⚠</span>
+                    </div>
+
+                    <label class="block text-sm text-white">Wallet Address</label>
+                    <input name="wallet_address" required placeholder="0x..."
+                        class="w-full rounded-lg px-3 py-2"
+                        style="background:#1a1a1a;border:1px solid rgba(255,255,255,.1);color:#fff" />
+
+                    <label class="block text-sm text-white mt-2">Network</label>
+                    <select name="network" required
+                        class="w-full rounded-lg px-3 py-2"
+                        style="background:#1a1a1a;border:1px solid rgba(255,255,255,.1);color:#fff">
+                        <option value="BEP20">BEP20 (BSC)</option>
+                    </select>
+
+                    <div class="flex items-center gap-3 pt-2">
+                        <button class="px-4 py-2 rounded-lg font-semibold"
+                            style="background:#FDBB2D;color:#111">Submit</button>
+                        <button type="button" onclick="document.getElementById('two-claim-modal').close()"
+                            class="px-4 py-2 rounded-lg font-semibold"
+                            style="border:1px solid rgba(255,255,255,.2);color:#fff;background:transparent">
+                            Cancel
+                        </button>
+                    </div>
+                </form>
+            </dialog>
+
+
+            
+            <div class="dashboard-card">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center">
+                        <svg class="card-icon" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M4 4a2 2 0 00-2 2v4a2 2 0 002 2V6h10a2 2 0 00-2-2H4zm2 6a2 2 0 012-2h8a2 2 0 012 2v4a2 2 0 01-2 2H8a2 2 0 01-2-2v-4zm6 4a2 2 0 100-4 2 2 0 000 4z" />
+                        </svg>
+                        <span class="card-title">Plan Commission</span>
+                    </div>
+                    <div class="text-xs" style="color:#B8860B;"><span style="color:#FFD700;font-weight:600;">AVAILABLE</span></div>
+                </div>
+                <div class="card-value">
+                                        <span style="font-size:1.6rem;font-weight:800;color:#FFD700;">
+                        $0.00
+                    </span>
+                </div>
+                <div class="card-subtitle text-white/70">
+                    Total Earned: $0.00<br>
+                    Withdrawn: $0.00
+                </div>
+                <div class="card-subtitle text-white/70">Total commission earned from plans</div>
+                <a href="https://binano.co/planteam" class="view-btn">View Team</a>
+            </div>
+
+
+            
+            <div class="dashboard-card">
+                <div class="flex items-center mb-4">
+                    <span class="roi-icon-wrap" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M7 10a3 3 0 1 0-2-5.236A3 3 0 0 0 7 10zm10 0a3 3 0 1 0-1.001-5.824A3 3 0 0 0 17 10zM12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 20a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v1H4v-1z" />
+                        </svg>
+                    </span>
+                    <span class="card-title">Team Roi Commission</span>
+                </div>
+
+                <div class="card-value flex items-center">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M12 3c4.418 0 8 1.343 8 3s-3.582 3-8 3-8-1.343-8-3 3.582-3 8-3zm-8 6v2c0 1.657 3.582 3 8 3s8-1.343 8-3V9c-1.79 1.18-5.02 2-8 2s-6.21-.82-8-2zm0 5v2c0 1.657 3.582 3 8 3s8-1.343 8-3v-2c-1.79 1.18-5.02 2-8 2s-6.21-.82-8-2z" />
+                    </svg>
+                    <span style="font-size:1.6rem;font-weight:800;color:#FFD700;">
+                        $0.00
+                    </span>
+                </div>
+                <div class="card-subtitle mt-4">
+                    Total Earned: $0.00<br>
+                    Withdrawn: $0.00
+                </div>
+
+                <div class="card-subtitle mt-4">
+                    <a class="view-btn" href="https://binano.co/team-roi">
+                        View Details
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M5 12h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            
+            <div class="dashboard-card">
+                <div class="flex items-center mb-4">
+                    <img src="https://binano.co/assets/admin/assets/images/icons/com.png" class="w-6 h-6" alt="Community">
+                    <span class="card-title">Community</span>
+                </div>
+                <div class="card-value">
+                    <svg class="w-8 h-8" style="color:#FFD700;" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3z" />
+                    </svg>
+                    <span id="user-counter" data-target="1613">0</span>
+                </div>
+                <div class="card-subtitle">Total registered users</div>
+            </div>
+
+            
+            <div class="dashboard-card">
+                <div class="flex items-center mb-4">
+                    <svg class="card-icon" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <span class="card-title">Total Team</span>
+                </div>
+                <div class="card-value">
+                    <svg class="w-8 h-8" style="color:#FFD700;" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3z" />
+                    </svg>
+                    0
+                </div>
+                <div class="card-subtitle">All levels combined</div>
+            </div>
+
+            
+            <div class="dashboard-card">
+                <div class="flex items-center mb-4">
+                    <svg class="card-icon" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" />
+                    </svg>
+                    <span class="card-title">Direct Referrals</span>
+                </div>
+                <div class="card-value">
+                    <svg class="w-8 h-8" style="color:#FFD700;" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 0 0118 0z" />
+                    </svg>
+                    0
+                </div>
+                <div class="card-subtitle">Level 1 referrals</div>
+            </div>
+
+            
+            <div class="dashboard-card">
+                <div class="flex items-center mb-4">
+                    <svg class="card-icon" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                    </svg>
+                    <span class="card-title">Sponsor</span>
+                </div>
+                <div class="text-white font-medium text-base leading-7 mt-2">
+                     <span style="color:#B8860B;">No sponsor</span>                 </div>
+                <div class="card-subtitle">
+                     Direct registration                 </div>
+            </div>
+
+            
+            <div class="dashboard-card">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center">
+                        <svg class="card-icon" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M12.586 4.586a2 2 0 112.828 2.828l-3 3a2 2 0 01-2.828 0 1 1 0 00-1.414 1.414 4 4 0 005.656 0l3-3a4 4 0 00-5.656-5.656l-1.5 1.5a1 1 0 101.414 1.414l1.5-1.5zm-5 5a2 2 0 012.828 0 1 1 0 101.414-1.414 4 4 0 00-5.656 0l-3 3a4 4 0 105.656 5.656l1.5-1.5a1 1 0 10-1.414-1.414l-1.5 1.5a2 2 0 11-2.828-2.828l3-3z" />
+                        </svg>
+                        <span class="card-title">Referral Link</span>
+                    </div>
+                </div>
+                                <div class="flex items-center gap-2 p-3 bg-black bg-opacity-30 rounded-lg">
+                    <span class="text-white text-sm flex-1 truncate">https://binano.co/register?ref=FSTAHGBZBI</span>
+                    <button onclick="copyToClipboard('https://binano.co/register?ref=FSTAHGBZBI')"
+                        class="p-2 bg-gradient-to-r from-yellow-400 to-yellow-600 text-white rounded-lg hover:from-yellow-500 hover:to-yellow-700 transition flex-shrink-0">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M8 2a1 1 0 000 2h2a1 1 0 100-2H8z" />
+                            <path d="M3 5a2 2 0 012-2 3 3 0 003 3h6a3 3 0 003-3 2 2 0 012 2v6h-4.586l1.293-1.293a1 1 0 00-1.414-1.414l-3 3a1 1 0 000 1.414l3 3a1 1 0 001.414-1.414L14.586 13H19v3a2 2 0 01-2 2H5zM15 11.586V9a1 1 0 00-2 0v2.586l.293-.293a1 1 0 011.414 0l.293.293z" />
+                        </svg>
+                    </button>
+                </div>
+                            </div>
+
+    </div>
+    </section>
+    </div>
+
+    <div class="mt-8 dashboard-card">
+        <div class="tradingview-widget-container">
+            <div id="tradingview_babydoge"></div>
+            <script src="https://s3.tradingview.com/tv.js"></script>
+            <script>
+                new TradingView.widget({
+                    width: "100%",
+                    height: 400,
+                    symbol: "OKX:BABYDOGEUSDT",
+                    interval: "D",
+                    timezone: "Etc/UTC",
+                    theme: "dark",
+                    style: "1",
+                    toolbar_bg: "#000000",
+                    withdateranges: true,
+                    allow_symbol_change: true,
+                    container_id: "tradingview_babydoge",
+                    studies: ["MACD@tv-basicstudies", "Volume@tv-basicstudies"],
+                    locale: "en"
+                });
+            </script>
+        </div>
+    </div>
+</main>
+
+<script>
+    function startCountdown() {
+        const el = document.getElementById('countdown-timer');
+        if (!el) return;
+
+        function tick() {
+            const now = new Date(),
+                tomorrow = new Date(now);
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            tomorrow.setHours(0, 0, 0, 0);
+            const d = tomorrow - now;
+            if (d <= 0) {
+                el.textContent = '00:00:00';
+                setTimeout(() => location.reload(), 1000);
+                return;
+            }
+            const h = Math.floor(d / 36e5),
+                m = Math.floor(d % 36e5 / 6e4),
+                s = Math.floor(d % 6e4 / 1e3);
+            el.textContent = `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+        }
+        tick();
+        setInterval(tick, 1000);
+    }
+
+    function copyToClipboard(text) {
+        navigator.clipboard.writeText(text).then(() => {
+            Toastify({
+                text: "Referral link copied to clipboard!",
+                duration: 2500,
+                gravity: "top",
+                position: "right"
+            }).showToast();
+        }).catch(() => alert('Failed to copy'));
+    }
+
+    function lockClaimBtn(form) {
+        const btn = form.querySelector('#claimBtn');
+        if (btn && !btn.disabled) {
+            btn.disabled = true;
+            btn.classList.remove('hover:from-yellow-500', 'hover:to-yellow-700');
+            btn.innerHTML = '<span style="color:white;">Processing...</span>';
+            setTimeout(startCountdown, 1000);
+            return true;
+        }
+        return false;
+    }
+
+    document.addEventListener("DOMContentLoaded", function() {
+        const counterEl = document.getElementById("user-counter");
+        if (counterEl) {
+            const target = parseInt(counterEl.getAttribute("data-target"));
+            let count = 0,
+                step = Math.max(1, Math.ceil(target / 50));
+            const itv = setInterval(() => {
+                count += step;
+                if (count >= target) {
+                    count = target;
+                    clearInterval(itv);
+                }
+                counterEl.innerText = count.toLocaleString();
+            }, 120);
+        }
+        startCountdown();
+    });
+</script>
+
+
+<script>
+    setTimeout(() => {
+        Toastify({
+            text: ":⚠️: Security Alert: Set up your Security PIN now to enable 2FA and protect your account. Without it, you’re responsible for any unauthorized activity.",
+            duration: 10000,
+            gravity: "top",
+            position: "right",
+            backgroundColor: "linear-gradient(to right, #FF6B6B, #EE5A52)",
+            className: "pin-warning-toast"
+        }).showToast();
+    }, 1000);
+</script>
+            <!-- layout end -->
+            <!--scripts -->
+            <script src="https://binano.co/assets/admin/assets/js/jquery-3.6.0.min.js"></script>
+            <script src="https://binano.co/assets/admin/assets/js/aos.js"></script>
+            <script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+            <script src="https://binano.co/assets/admin/assets/js/slick.min.js"></script>
+            <script>
+                AOS.init();
+            </script>
+            <script src="https://binano.co/assets/admin/assets/js/quill.min.js"></script>
+            <script src="https://binano.co/assets/admin/assets/js/main.js"></script>
+            <script src="https://binano.co/assets/admin/assets/js/chart.js"></script>
+            <script src="https://binano.co/assets/admin/assets/js/custom.js"></script>
+            <script>
+                function toggleNotification() {
+                    const box = document.getElementById('notificationDropdown');
+                    box.classList.toggle('hidden');
+                }
+            </script>
+
+
+
+
+
+            <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+            
+
+
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.19/js/intlTelInput.min.js"></script>
+            
+            <!--Start of Tawk.to Script-->
+<script type="text/javascript">
+var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+(function(){
+var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+s1.async=true;
+s1.src='https://embed.tawk.to/68a84e33fcd547192ddec3ce/1j38n2v1f';
+s1.charset='UTF-8';
+s1.setAttribute('crossorigin','*');
+s0.parentNode.insertBefore(s1,s0);
+})();
+</script>
+<!--End of Tawk.to Script-->
+</body>
+
+
+</html>
